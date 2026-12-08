@@ -1,0 +1,13 @@
+<svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" class="diagram">
+        <path d="M30,190 H680" stroke-width="2" style="stroke:var(--muted)"/>
+        <g font-size="17" text-anchor="middle" style="fill:var(--muted)"><text x="70" y="216">Jan 1</text><text x="190" y="216">Jan 2</text><text x="310" y="216">Jan 3</text><text x="430" y="216">Jan 4</text><text x="550" y="216">Jan 5</text></g>
+        <g stroke-width="2" style="stroke:var(--muted)"><path d="M70,184 V196 M190,184 V196 M310,184 V196 M430,184 V196 M550,184 V196"/></g>
+        <path d="M70,30 V184" stroke-width="2" stroke-dasharray="5 5" style="stroke:var(--teal)"/><text x="80" y="30" font-size="16" font-weight="700" style="fill:var(--teal-d)">start_date</text>
+        <path d="M600,30 V184" stroke-width="2" style="stroke:var(--coral)"/><text x="610" y="30" font-size="16" font-weight="700" style="fill:var(--coral)">now</text>
+        <text x="80" y="72" font-size="18" font-weight="700" style="fill:var(--text)">catchup=True</text>
+        <g stroke-width="2" style="fill:var(--teal-l);stroke:var(--teal-d)"><circle cx="190" cy="100" r="13"/><circle cx="310" cy="100" r="13"/><circle cx="430" cy="100" r="13"/><circle cx="550" cy="100" r="13"/></g>
+        <text x="80" y="136" font-size="18" font-weight="700" style="fill:var(--text)">catchup=False</text>
+        <g stroke-width="2" style="fill:var(--teal-l);stroke:var(--teal-d)"><circle cx="550" cy="160" r="13"/></g>
+        <text x="230" y="72" font-size="16" style="fill:var(--muted)">runs for every missed day</text>
+        <text x="230" y="136" font-size="16" style="fill:var(--muted)">only from now on</text>
+      </svg>

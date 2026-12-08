@@ -1,0 +1,12 @@
+<svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" class="diagram">
+    <g fill="none" stroke-width="2" style="stroke:var(--ink-4)">
+      <path class="flow" d="M920,180 C1080,180 1080,330 1240,330"/><path class="flow" d="M920,180 C1080,180 1080,520 1240,520"/>
+      <path class="flow" d="M1240,330 C1360,330 1360,430 1470,430"/><path class="flow" d="M1240,520 C1360,520 1360,430 1470,430"/>
+      <path class="flow" d="M760,640 C900,640 1100,700 1240,700"/><path class="flow" d="M1240,700 C1360,700 1360,430 1470,430"/>
+    </g>
+    <g stroke-width="3" style="fill:var(--ink);stroke:var(--teal-x)">
+      <rect x="860" y="150" width="120" height="60" rx="14"/><rect x="1180" y="300" width="120" height="60" rx="14"/>
+      <rect x="1180" y="490" width="120" height="60" rx="14"/><rect x="1410" y="400" width="120" height="60" rx="14"/>
+      <rect x="700" y="610" width="120" height="60" rx="14"/><rect x="1180" y="670" width="120" height="60" rx="14"/>
+    </g>
+  </svg>

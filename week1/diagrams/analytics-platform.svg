@@ -1,0 +1,19 @@
+<svg viewBox="0 0 1400 600" xmlns="http://www.w3.org/2000/svg" class="diagram">
+    <g fill="none" stroke-width="3" style="stroke:var(--teal)">
+      <path class="flow" d="M260,105 C420,105 420,300 560,300"/><path class="flow" d="M260,235 C420,235 420,300 560,300"/>
+      <path class="flow" d="M260,365 C420,365 420,300 560,300"/><path class="flow" d="M260,495 C420,495 420,300 560,300"/>
+      <path class="flow" d="M860,300 C960,300 960,135 1060,135"/><path class="flow" d="M860,300 L1060,300"/><path class="flow" d="M860,300 C960,300 960,465 1060,465"/>
+    </g>
+    <g stroke-width="3" style="fill:var(--mist);stroke:var(--teal-d)">
+      <g transform="translate(100,60)"><path d="M0,15 a80,15 0 0,0 160,0 a80,15 0 0,0 -160,0 v60 a80,15 0 0,0 160,0 v-60"/></g>
+      <g transform="translate(100,190)"><path d="M0,15 a80,15 0 0,0 160,0 a80,15 0 0,0 -160,0 v60 a80,15 0 0,0 160,0 v-60"/></g>
+      <g transform="translate(100,320)"><path d="M0,15 a80,15 0 0,0 160,0 a80,15 0 0,0 -160,0 v60 a80,15 0 0,0 160,0 v-60"/></g>
+      <g transform="translate(100,450)"><path d="M0,15 a80,15 0 0,0 160,0 a80,15 0 0,0 -160,0 v60 a80,15 0 0,0 160,0 v-60"/></g>
+    </g>
+    <g font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--text)"><text x="180" y="122">Data source</text><text x="180" y="252">Data source</text><text x="180" y="382">Data source</text><text x="180" y="512">Data source</text></g>
+    <rect x="560" y="190" width="300" height="220" rx="26" style="fill:var(--ink)"/>
+    <text x="710" y="292" font-size="32" font-weight="700" text-anchor="middle" style="fill:var(--paper)">Analytics</text>
+    <text x="710" y="332" font-size="32" font-weight="700" text-anchor="middle" style="fill:var(--teal-x)">Platform</text>
+    <g stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"><rect x="1060" y="90" width="280" height="90" rx="18"/><rect x="1060" y="255" width="280" height="90" rx="18"/><rect x="1060" y="420" width="280" height="90" rx="18"/></g>
+    <g font-size="26" font-weight="700" text-anchor="middle" style="fill:var(--text)"><text x="1200" y="144">Dashboards</text><text x="1200" y="309">Machine Learning</text><text x="1200" y="474">Business Intelligence</text></g>
+  </svg>

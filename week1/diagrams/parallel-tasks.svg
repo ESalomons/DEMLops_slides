@@ -1,0 +1,16 @@
+<svg viewBox="0 0 1400 380" xmlns="http://www.w3.org/2000/svg" class="diagram">
+      <defs><marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" style="fill:var(--ink-2)"/></marker></defs>
+      <g stroke-width="3" fill="none" marker-end="url(#ahp)" style="stroke:var(--ink-2)">
+        <path d="M300,95 C370,95 360,190 412,190"/><path d="M300,285 C370,285 360,190 412,190"/>
+        <path d="M620,190 H712"/><path d="M920,190 C980,190 970,95 1032,95"/><path d="M920,190 C980,190 970,285 1032,285"/>
+      </g>
+      <g stroke-width="3" style="fill:var(--paper);stroke:var(--teal)">
+        <rect class="pa" x="40" y="60" width="260" height="70" rx="16"/><rect class="pa" x="40" y="250" width="260" height="70" rx="16"/>
+        <rect x="420" y="155" width="200" height="70" rx="16"/><rect x="720" y="155" width="200" height="70" rx="16"/>
+        <rect class="pb" x="1040" y="60" width="260" height="70" rx="16"/><rect class="pb" x="1040" y="250" width="260" height="70" rx="16"/>
+      </g>
+      <g font-family="SF Mono,Menlo,monospace" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--text)">
+        <text x="170" y="103">extract_weather</text><text x="170" y="293">extract_sales</text><text x="520" y="198">join</text>
+        <text x="820" y="198">train</text><text x="1170" y="103">report</text><text x="1170" y="293">deploy</text>
+      </g>
+    </svg>

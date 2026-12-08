@@ -1,0 +1,24 @@
+<svg viewBox="0 0 1420 560" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker>
+  </defs>
+  <path class="ml-edge" d="M300,88 H392" marker-end="url(#ah)"/>
+  <path class="ml-edge" d="M640,88 H732" marker-end="url(#ah)"/>
+  <path class="ml-edge" d="M980,88 H1072" marker-end="url(#ah)"/>
+  <path class="ml-edge" d="M1200,140 V226" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="ml-edge" d="M1320,88 H1390 V468 H1328" marker-end="url(#ah)"/>
+  <path class="ml-edge" d="M1080,468 H988" marker-end="url(#ah)"/>
+  <path class="ml-edge" d="M740,468 H648" marker-end="url(#ah)"/>
+  <path class="ml-edge" d="M400,468 H308" marker-end="url(#ah)"/>
+  <path class="ml-edge" d="M60,468 H22 V88 H52" marker-end="url(#ah)"/>
+  <path d="M300,88 H1390 V468 H22 V88 H60" fill="none" stroke-width="3" class="flow" opacity=".55" style="stroke:var(--teal)"/>
+  <g class="ml-box"><rect x="60" y="40" width="240" height="96" rx="16"/><text x="180" y="80">Data ingestion /</text><text x="180" y="112">versioning</text></g>
+  <g class="ml-box"><rect x="400" y="40" width="240" height="96" rx="16"/><text x="520" y="80">Data</text><text x="520" y="112">validation</text></g>
+  <g class="ml-box"><rect x="740" y="40" width="240" height="96" rx="16"/><text x="860" y="80">Data</text><text x="860" y="112">preprocessing</text></g>
+  <g class="ml-box"><rect x="1080" y="40" width="240" height="96" rx="16"/><text x="1200" y="80">Model</text><text x="1200" y="112">training</text></g>
+  <g class="ml-box"><rect x="1080" y="230" width="240" height="96" rx="16"/><text x="1200" y="270">Model</text><text x="1200" y="302">tuning</text></g>
+  <g class="ml-box"><rect x="1080" y="420" width="240" height="96" rx="16"/><text x="1200" y="460">Model</text><text x="1200" y="492">analysis</text></g>
+  <g class="ml-box"><rect x="740" y="420" width="240" height="96" rx="16"/><text x="860" y="460">Model</text><text x="860" y="492">validation</text></g>
+  <g class="ml-box"><rect x="400" y="420" width="240" height="96" rx="16"/><text x="520" y="460">Model</text><text x="520" y="492">deployment</text></g>
+  <g class="ml-box"><rect x="60" y="420" width="240" height="96" rx="16"/><text x="180" y="460">Model</text><text x="180" y="492">feedback</text></g>
+</svg>

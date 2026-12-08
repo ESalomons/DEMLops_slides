@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1400 620" xmlns="http://www.w3.org/2000/svg" class="diagram">
+    <defs><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" style="fill:var(--ink-2)"/></marker></defs>
+    <g>
+      <rect x="40" y="40" width="240" height="120" rx="20" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+      <path d="M80,78 h36 l10,12 h70 v46 h-116z" stroke-width="2.5" style="fill:var(--mist);stroke:var(--teal-d)"/>
+      <text x="230" y="113" font-size="22" font-weight="700" text-anchor="middle" style="fill:var(--text)">dags/</text>
+      <text x="160" y="190" font-size="19" text-anchor="middle" style="fill:var(--muted)">your Python DAG files</text>
+      <path d="M280,100 H372" stroke-width="3" marker-end="url(#aha)" style="stroke:var(--ink-2)"/>
+      <rect x="380" y="40" width="260" height="120" rx="20" style="fill:var(--ink)"/>
+      <text x="510" y="96" font-size="25" font-weight="700" text-anchor="middle" style="fill:var(--paper)">DAG processor</text>
+      <text x="510" y="128" font-size="18" text-anchor="middle" style="fill:var(--on-dark-2)">parses DAG files</text>
+    </g>
+    <g class="frag" data-f="1">
+      <path d="M640,100 C720,100 740,190 790,212" stroke-width="3" fill="none" marker-end="url(#aha)" style="stroke:var(--ink-2)"/>
+      <g transform="translate(780,215)" stroke-width="3" style="fill:var(--paper);stroke:var(--teal-d)"><path d="M0,22 a110,22 0 0,0 220,0 a110,22 0 0,0 -220,0 v120 a110,22 0 0,0 220,0 v-120"/></g>
+      <text x="890" y="305" font-size="25" font-weight="700" text-anchor="middle" style="fill:var(--text)">Metadata DB</text>
+      <text x="890" y="335" font-size="18" text-anchor="middle" style="fill:var(--muted)">DAGs, runs, task states</text>
+      <rect x="380" y="250" width="260" height="120" rx="20" style="fill:var(--ink)"/>
+      <text x="510" y="306" font-size="25" font-weight="700" text-anchor="middle" style="fill:var(--paper)">Scheduler</text>
+      <text x="510" y="338" font-size="18" text-anchor="middle" style="fill:var(--on-dark-2)">decides what runs when</text>
+      <path d="M648,310 H772" stroke-width="3" marker-start="url(#aha)" marker-end="url(#aha)" style="stroke:var(--ink-2)"/>
+    </g>
+    <g class="frag" data-f="2">
+      <path d="M510,370 V442" stroke-width="3" marker-end="url(#aha)" style="stroke:var(--ink-2)"/>
+      <rect x="380" y="450" width="260" height="110" rx="20" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+      <text x="510" y="500" font-size="25" font-weight="700" text-anchor="middle" style="fill:var(--text)">Executor</text>
+      <text x="510" y="530" font-size="18" text-anchor="middle" style="fill:var(--muted)">hands tasks to workers</text>
+      <path d="M380,505 H288" stroke-width="3" marker-end="url(#aha)" style="stroke:var(--ink-2)"/>
+      <rect x="40" y="450" width="240" height="110" rx="20" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+      <text x="160" y="500" font-size="25" font-weight="700" text-anchor="middle" style="fill:var(--text)">Workers</text>
+      <text x="160" y="530" font-size="18" text-anchor="middle" style="fill:var(--muted)">run your task code</text>
+    </g>
+    <g class="frag" data-f="3">
+      <path d="M160,560 V600 H1235 V418" stroke-width="3" fill="none" marker-end="url(#aha)" style="stroke:var(--ink-2)"/>
+      <text x="840" y="590" font-size="18" text-anchor="middle" style="fill:var(--muted)">report task state</text>
+      <rect x="1110" y="250" width="250" height="160" rx="20" style="fill:var(--ink)"/>
+      <text x="1235" y="312" font-size="25" font-weight="700" text-anchor="middle" style="fill:var(--paper)">API server</text>
+      <text x="1235" y="344" font-size="18" text-anchor="middle" style="fill:var(--on-dark-2)">web UI + REST API</text>
+      <text x="1235" y="374" font-size="18" text-anchor="middle" style="fill:var(--teal-x)">localhost:8080</text>
+      <path d="M1008,310 H1102" stroke-width="3" marker-start="url(#aha)" marker-end="url(#aha)" style="stroke:var(--ink-2)"/>
+      <circle cx="1235" cy="92" r="26" style="fill:var(--teal)"/><rect x="1195" y="122" width="80" height="50" rx="22" style="fill:var(--teal)"/>
+      <text x="1290" y="140" font-size="21" font-weight="700" style="fill:var(--text)">You</text>
+      <path d="M1235,178 V242" stroke-width="3" marker-start="url(#aha)" marker-end="url(#aha)" style="stroke:var(--ink-2)"/>
+    </g>
+  </svg>

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 700 620" xmlns="http://www.w3.org/2000/svg" class="diagram">
+        <g fill="none" stroke-width="2" style="stroke:var(--mist-2)">
+          <polygon points="350,190 445,245 445,355 350,410 255,355 255,245"/><polygon points="350,120 506,210 506,390 350,480 194,390 194,210"/>
+        </g>
+        <g stroke-width="3" fill="none" style="stroke:var(--teal)">
+          <path class="flow" d="M350,300 L350,80"/><path class="flow" d="M350,300 L549,185"/><path class="flow" d="M350,300 L549,415"/>
+          <path class="flow" d="M350,300 L350,530"/><path class="flow" d="M350,300 L151,415"/><path class="flow" d="M350,300 L151,185"/>
+        </g>
+        <g stroke-width="3" style="fill:var(--paper);stroke:var(--teal-d)">
+          <rect x="285" y="50" width="130" height="56" rx="28"/><rect x="484" y="157" width="130" height="56" rx="28"/><rect x="484" y="387" width="130" height="56" rx="28"/>
+          <rect x="285" y="502" width="130" height="56" rx="28"/><rect x="86" y="387" width="130" height="56" rx="28"/><rect x="86" y="157" width="130" height="56" rx="28"/>
+        </g>
+        <g font-size="21" font-weight="700" text-anchor="middle" style="fill:var(--text)">
+          <text x="350" y="85">Kafka</text><text x="549" y="192">Spark</text><text x="549" y="422">S3 storage</text>
+          <text x="350" y="537">Databases</text><text x="151" y="422">REST APIs</text><text x="151" y="192">MLflow</text>
+        </g>
+        <rect x="225" y="245" width="250" height="110" rx="24" stroke-width="4" style="fill:var(--paper);stroke:var(--ink)"/>
+        <image href="assets/logo-airflow.png" x="240" y="258" width="220" height="93"/>
+      </svg>

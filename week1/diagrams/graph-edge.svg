@@ -1,0 +1,8 @@
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" class="diagram">
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" style="fill:var(--ink)"/></marker></defs>
+          <rect x="20" y="90" width="180" height="100" rx="20" stroke-width="4" style="fill:var(--paper);stroke:var(--teal)"/>
+          <rect x="440" y="90" width="180" height="100" rx="20" stroke-width="4" style="fill:var(--paper);stroke:var(--teal)"/>
+          <path d="M200,140 H432" stroke-width="4" marker-end="url(#ah2)" style="stroke:var(--ink)"/>
+          <g font-size="34" font-weight="800" text-anchor="middle" style="fill:var(--text)"><text x="110" y="152">A</text><text x="530" y="152">B</text></g>
+          <g font-size="20" text-anchor="middle" style="fill:var(--muted)"><text x="110" y="226">node (task)</text><text x="530" y="226">node (task)</text><text x="320" y="122">edge</text></g>
+        </svg>

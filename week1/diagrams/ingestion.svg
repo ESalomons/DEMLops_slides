@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg" class="diagram">
+    <g font-weight="800" font-size="40" text-anchor="middle">
+      <rect x="60" y="40" width="280" height="130" rx="22" stroke-width="4" style="fill:var(--paper);stroke:var(--teal)"/><text x="200" y="120" style="fill:var(--teal-d)">Extract</text>
+      <rect x="460" y="40" width="280" height="130" rx="22" stroke-width="3" stroke-dasharray="10 8" style="fill:var(--paper);stroke:var(--grey-l)"/><text x="600" y="120" style="fill:var(--grey)">Transform</text>
+      <rect x="860" y="40" width="280" height="130" rx="22" stroke-width="4" style="fill:var(--paper);stroke:var(--teal)"/><text x="1000" y="120" style="fill:var(--teal-d)">Load</text>
+    </g>
+    <path d="M340,105 H460 M740,105 H860" stroke-width="3" stroke-dasharray="8 8" style="stroke:var(--grey)"/>
+    <path class="draw" pathLength="1" d="M200,200 V240 Q200,270 230,270 H570 Q600,270 600,300 Q600,270 630,270 H970 Q1000,270 1000,240 V200" fill="none" stroke-width="5" stroke-linejoin="round" style="stroke:var(--ink)"/>
+    <text x="600" y="370" font-size="40" font-weight="800" text-anchor="middle" style="fill:var(--ink)">data ingestion</text>
+  </svg>

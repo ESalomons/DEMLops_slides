@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg" class="diagram">
+        <defs><marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10z" style="fill:var(--grey)"/></marker></defs>
+        <circle cx="360" cy="360" r="335" fill="none" stroke-width="10" style="stroke:var(--teal-l)"/>
+        <circle cx="360" cy="360" r="335" fill="none" stroke-width="10" stroke-dasharray="40 2065" style="stroke:var(--teal);animation:orbit 6s linear infinite;transform-origin:360px 360px"/>
+        <g fill="none" stroke-width="7" stroke-linecap="round" marker-end="url(#ahg)" style="stroke:var(--grey)">
+          <path d="M318,140 H392"/><path d="M402,172 H328"/><path d="M500,205 Q550,240 560,280"/>
+          <path d="M548,350 V410"/><path d="M582,410 V350"/><path d="M560,490 Q520,560 470,585"/>
+          <path d="M405,570 Q550,400 280,195"/><path d="M250,590 Q160,520 140,410"/>
+        </g>
+        <g font-weight="700" font-size="21" text-anchor="middle" style="fill:var(--paper)">
+          <rect x="110" y="120" width="200" height="72" rx="18" style="fill:var(--teal-d)"/><text x="210" y="150">Business</text><text x="210" y="176">understanding</text>
+          <rect x="400" y="120" width="200" height="72" rx="18" style="fill:var(--teal-d)"/><text x="500" y="150">Data</text><text x="500" y="176">understanding</text>
+          <rect x="465" y="280" width="200" height="66" rx="18" style="fill:var(--teal-d)"/><text x="565" y="320">Data preparation</text>
+          <rect x="465" y="414" width="200" height="66" rx="18" style="fill:var(--teal-d)"/><text x="565" y="454">Modeling</text>
+          <rect x="260" y="560" width="200" height="66" rx="18" style="fill:var(--teal-d)"/><text x="360" y="600">Evaluation</text>
+          <rect x="40" y="340" width="200" height="66" rx="18" style="fill:var(--ink)"/><text x="140" y="380">Deployment</text>
+        </g>
+        <g transform="translate(300,300)" stroke-width="3" style="fill:var(--mist);stroke:var(--muted)">
+          <path d="M0,12 a40,12 0 0,0 80,0 a40,12 0 0,0 -80,0 v60 a40,12 0 0,0 80,0 v-60"/><path d="M0,42 a40,12 0 0,0 80,0" fill="none"/>
+        </g>
+        <text x="340" y="410" text-anchor="middle" font-weight="800" font-size="22" style="fill:var(--text)">Data</text>
+      </svg>

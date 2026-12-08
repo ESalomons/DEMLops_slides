@@ -1,0 +1,10 @@
+<svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" class="diagram">
+          <g stroke-width="1.5" style="stroke:var(--mist-2)"><path d="M60,40 H770 M60,125 H770 M60,210 H770 M60,295 H770"/></g>
+          <path d="M60,40 V380 H770" stroke-width="2" fill="none" style="stroke:var(--muted)"/>
+          <text x="22" y="210" transform="rotate(-90 22 210)" text-anchor="middle" font-size="18" style="fill:var(--muted)">Model accuracy</text>
+          <text x="415" y="418" text-anchor="middle" font-size="18" style="fill:var(--muted)">Time since first deployment →</text>
+          <polyline fill="none" stroke-width="4" stroke-linejoin="round" points="60,108 410,295 410,108 760,295" style="stroke:var(--coral)"/>
+          <polyline fill="none" stroke-width="4" stroke-linejoin="round" points="60,108 118,133 118,108 177,133 177,108 235,133 235,108 293,133 293,108 352,133 352,108 410,133 410,108 468,133 468,108 527,133 527,108 585,133 585,108 643,133 643,108 702,133 702,108 760,133" style="stroke:var(--teal)"/>
+          <text x="560" y="85" font-size="20" font-weight="700" style="fill:var(--teal-d)">Automated retraining</text>
+          <text x="150" y="300" font-size="20" font-weight="700" style="fill:var(--coral)">Manual retraining</text>
+        </svg>

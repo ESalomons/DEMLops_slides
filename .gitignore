@@ -1,0 +1,20 @@
+# Python
+deck/.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Office lock files (created while a .pptx is open)
+~$*
+
+# Claude Code: personal settings
+.claude/settings.local.json
+
+# Generated decks. They are kept in git so the slides open without building.
+# To ignore them, remove the # from the next line:
+# week*/index.html
+
+# Original PowerPoint decks
+*.pptx
