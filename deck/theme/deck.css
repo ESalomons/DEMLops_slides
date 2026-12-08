@@ -6,6 +6,7 @@
   --brand:#0E9F9A;        /* main accent colour (Saxion: put the official colour here) */
   --brand-x:#5FD3CD;      /* bright accent on dark slides */
   --brand-ink:#0F1F24;
+  --saxion-green:#00A990;  /* from the Saxion logo; background of `style: green` slides */
   /* derived from --brand: no need to edit */
   --teal:var(--brand);
   --teal-d:color-mix(in srgb, var(--brand) 69%, black);
@@ -32,6 +33,15 @@ html,body{height:100%;background:#0A1518;overflow:hidden;font-family:var(--sans)
 .slide.active{opacity:1;visibility:visible}
 .slide.dark{background:radial-gradient(1200px 700px at 85% 10%,var(--ink-3) 0%,var(--ink) 60%);color:var(--on-dark)}
 .slide.tint{background:var(--mist)}
+.slide.green{background:radial-gradient(1200px 700px at 85% 10%,color-mix(in srgb, var(--saxion-green) 85%, white) 0%,var(--saxion-green) 55%,color-mix(in srgb, var(--saxion-green) 80%, black) 100%);color:#fff}
+.slide.green .kicker{color:#fff;opacity:.85}
+.slide.green .lead{color:rgba(255,255,255,.88)}
+.slide.green em{color:#fff;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.green .agenda{color:rgba(255,255,255,.6)}.green .agenda span.on{color:#fff}.green .agenda span.on::before{background:#fff}
+.green .pg{color:rgba(255,255,255,.75)}
+.green .title-bg{opacity:.35}
+.green .title-bg g:first-child{stroke:#fff!important}
+.green .title-bg g:last-child{fill:color-mix(in srgb, var(--saxion-green) 75%, black)!important;stroke:#fff!important}
 
 /* footer: agenda bar + page number (added by deck.js) */
 .agenda{position:absolute;left:96px;bottom:30px;display:flex;gap:26px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A3B1B4}

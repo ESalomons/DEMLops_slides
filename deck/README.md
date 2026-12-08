@@ -50,7 +50,7 @@ agenda: org=Organization | p1=Part 1 · Data & MLOps | p2=Part 2 · Airflow | as
 
 ---
 section: p1          which agenda item is lit in the footer (carries over to the next slides)
-style: tint          dark | tint (leave out for white)
+style: tint          dark | tint | green (Saxion green) — leave out for white
 ---
 ## Slide title
 

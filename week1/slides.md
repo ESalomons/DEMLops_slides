@@ -9,7 +9,7 @@ agenda: org=Organization | p1=Part 1 · Data & MLOps | p2=Part 2 · Airflow | as
   ===================================================================== -->
 
 ---
-style: dark
+style: green
 ---
 ::: cover
 bg: pipes
@@ -99,7 +99,7 @@ Notes:
 
 ---
 section: p1
-style: dark
+style: green
 ---
 ::: cover
 kicker: Part 1
@@ -206,7 +206,7 @@ Notes:
 [Draft] Many sources go in, many uses come out. The platform in the middle is what data engineers build.
 
 ---
-style: dark
+style: green
 ---
 ::: cover
 How do we realise an analytics platform? {.lead}
@@ -442,7 +442,7 @@ Notes:
 
 ---
 section: p2
-style: dark
+style: green
 ---
 ::: cover
 kicker: Part 2
@@ -866,7 +866,7 @@ Notes:
 [Draft] The diagram is one possible architecture, not a requirement. Add deadlines and hand-in details here once known.
 
 ---
-style: dark
+style: green
 ---
 ::: cover
 logo: top-right

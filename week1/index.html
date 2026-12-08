@@ -14,6 +14,7 @@
   --brand:#0E9F9A;        /* main accent colour (Saxion: put the official colour here) */
   --brand-x:#5FD3CD;      /* bright accent on dark slides */
   --brand-ink:#0F1F24;
+  --saxion-green:#00A990;  /* from the Saxion logo; background of `style: green` slides */
   /* derived from --brand: no need to edit */
   --teal:var(--brand);
   --teal-d:color-mix(in srgb, var(--brand) 69%, black);
@@ -40,6 +41,15 @@ html,body{height:100%;background:#0A1518;overflow:hidden;font-family:var(--sans)
 .slide.active{opacity:1;visibility:visible}
 .slide.dark{background:radial-gradient(1200px 700px at 85% 10%,var(--ink-3) 0%,var(--ink) 60%);color:var(--on-dark)}
 .slide.tint{background:var(--mist)}
+.slide.green{background:radial-gradient(1200px 700px at 85% 10%,color-mix(in srgb, var(--saxion-green) 85%, white) 0%,var(--saxion-green) 55%,color-mix(in srgb, var(--saxion-green) 80%, black) 100%);color:#fff}
+.slide.green .kicker{color:#fff;opacity:.85}
+.slide.green .lead{color:rgba(255,255,255,.88)}
+.slide.green em{color:#fff;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.green .agenda{color:rgba(255,255,255,.6)}.green .agenda span.on{color:#fff}.green .agenda span.on::before{background:#fff}
+.green .pg{color:rgba(255,255,255,.75)}
+.green .title-bg{opacity:.35}
+.green .title-bg g:first-child{stroke:#fff!important}
+.green .title-bg g:last-child{fill:color-mix(in srgb, var(--saxion-green) 75%, black)!important;stroke:#fff!important}
 
 /* footer: agenda bar + page number (added by deck.js) */
 .agenda{position:absolute;left:96px;bottom:30px;display:flex;gap:26px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#A3B1B4}
@@ -457,7 +467,7 @@ body.overview #progress,body.overview #notes{display:none}
 <main id="stage"><div id="deck">
 
 <!-- ===== 1 ===== -->
-<section class="slide dark" data-notes="[Draft] Welcome. This course: how data gets from source systems to ML models in production, and how to automate that. Today: the big picture, then our first tool, Apache Airflow.">
+<section class="slide green" data-notes="[Draft] Welcome. This course: how data gets from source systems to ML models in production, and how to automate that. Today: the big picture, then our first tool, Apache Airflow.">
 <div class="cover "><div class="title-bg"><svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" class="diagram">
     <g fill="none" stroke-width="2" style="stroke:var(--ink-4)">
       <path class="flow" d="M920,180 C1080,180 1080,330 1240,330"/><path class="flow" d="M920,180 C1080,180 1080,520 1240,520"/>
@@ -504,7 +514,7 @@ body.overview #progress,body.overview #notes{display:none}
 </ul></div></div>
 </section>
 <!-- ===== 4 ===== -->
-<section class="slide dark" data-section="p1" data-notes="[Draft] Part 1: the big picture before we touch any tool.">
+<section class="slide green" data-section="p1" data-notes="[Draft] Part 1: the big picture before we touch any tool.">
 <div class="cover "><div class="cover-text stagger"><div class="kicker">Part 1</div><h1>Introduction to MLOps</h1>
 <p class="lead">From raw data to models in production</p><div data-brand-logo class="logo-inline"></div></div></div>
 </section>
@@ -570,7 +580,7 @@ BI Analyst: helps a company make better decisions by leveraging data.">
   </svg>
 </section>
 <!-- ===== 9 ===== -->
-<section class="slide dark" data-section="p1" data-notes="[Draft] Ask the room first, then click to reveal.">
+<section class="slide green" data-section="p1" data-notes="[Draft] Ask the room first, then click to reveal.">
 <div class="cover "><div class="cover-text stagger"><p class="lead">How do we realise an analytics platform?</p>
 <h1 class="frag huge">Data <em>Pipelines</em></h1></div></div>
 </section>
@@ -735,7 +745,7 @@ Preprocessing: conversion of inputs.">
 <p>Orchestration</p></div></div></div>
 </section>
 <!-- ===== 20 ===== -->
-<section class="slide dark" data-section="p2" data-notes="[Draft] Part 2: Airflow. Concepts first, then code, then the live demo.">
+<section class="slide green" data-section="p2" data-notes="[Draft] Part 2: Airflow. Concepts first, then code, then the live demo.">
 <div class="cover "><div class="cover-text stagger"><div class="kicker">Part 2</div><h1 class="size-m">Orchestration with<br>Apache Airflow</h1><div data-brand-logo class="logo-inline"></div></div><div class="cover-image"><img src="assets/logo-airflow.png" alt=""></div></div>
 </section>
 <!-- ===== 21 ===== -->
@@ -1130,7 +1140,7 @@ Bij de voorlaatste kan notify niet worden uitgevoerd vanwege een fout in de voor
 <div class="sticker"><p>Start early!</p></div></div>
 </section>
 <!-- ===== 39 ===== -->
-<section class="slide dark" data-section="as" data-notes="[Draft] Questions. Next week: Kafka for ingestion, including streaming data for the final assignment.">
+<section class="slide green" data-section="as" data-notes="[Draft] Questions. Next week: Kafka for ingestion, including streaming data for the final assignment.">
 <div class="cover "><div class="cover-text stagger"><h1 class="huge">Questions?</h1>
 <div class="next-week"><p class="kicker">Next week</p>
 <p>Kafka: ingesting (streaming) data</p></div></div><div data-brand-logo class="logo-top-right"></div></div>

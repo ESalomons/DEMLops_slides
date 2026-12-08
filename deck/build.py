@@ -28,7 +28,7 @@ import components                               # noqa: E402
 BuildError = components.BuildError
 SLIDE_KEYS = {'section', 'style', 'class'}
 DECK_KEYS = {'deck', 'agenda'}
-STYLES = {'dark', 'tint'}
+STYLES = {'dark', 'tint', 'green'}
 HEADER = re.compile(r'^([a-z][a-z-]*):\s*(.*)$')
 MD_EXT = ['attr_list', 'tables', 'sane_lists']
 
