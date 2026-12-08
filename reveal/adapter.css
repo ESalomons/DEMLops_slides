@@ -1,0 +1,26 @@
+/* =========================================================
+   reveal.js adapter for the DEM theme.
+   reveal.js's own CSS is loaded inside @layer reveal, so every rule of
+   deck/theme/deck.css wins over it. This file only fixes the few places
+   where the two meet.
+   ========================================================= */
+.reveal .slides{text-align:left}
+.reveal-viewport{background:#0A1518}
+
+/* slides: reveal decides which one is current (.present) */
+.reveal .slides>section.slide{opacity:0;visibility:hidden}
+.reveal .slides>section.slide.present{opacity:1;visibility:visible}
+.reveal.overview .slides>section.slide{opacity:1;visibility:visible;transition:none;cursor:pointer}
+.reveal.overview .slides>section.slide.present{outline:10px solid var(--teal)}
+html.print-pdf .reveal .slides>section.slide{opacity:1;visibility:visible}
+
+/* fragments: reveal marks shown fragments with .visible (the plain deck uses .on) */
+.reveal .frag{visibility:inherit}
+.reveal .frag.visible{opacity:1;transform:none}
+.reveal .ann.visible{opacity:1;transform:translate(-50%,-50%)}
+.reveal .ann.visible:not(.lit){opacity:.45}
+
+/* reveal's own controls in the brand colour */
+.reveal .controls{color:var(--teal)}
+.reveal .progress{color:var(--teal);height:4px}
+.reveal .slide-number{display:none}

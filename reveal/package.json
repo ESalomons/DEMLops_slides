@@ -1,0 +1,8 @@
+{
+  "name": "dem-decks-reveal",
+  "private": true,
+  "description": "reveal.js version of the DEM decks; built from weekN/slides.md by build_reveal.py",
+  "dependencies": {
+    "reveal.js": "^6.0.2"
+  }
+}

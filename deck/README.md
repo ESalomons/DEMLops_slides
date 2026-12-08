@@ -18,6 +18,8 @@ python3 -m venv deck/.venv && deck/.venv/bin/pip install -r deck/requirements.tx
 | Start a new week | `deck/.venv/bin/python deck/build.py new week2` |
 | Look at the deck | open `week1/index.html`, or serve the folder: `python3 -m http.server 8765` → http://localhost:8765/week1/ |
 
+A reveal.js version is built from the same `slides.md`: see `reveal/README.md`.
+
 When something is wrong, the build stops and says where: `slide 11 (slides.md line 240): unknown component "::: chipz"`.
 
 Keys while presenting: ← → · **O** overview · **S** notes · **P** presenter window · **B** blackout · **L** laser · **F** fullscreen.

@@ -843,7 +843,7 @@ Notes:
 [Draft] Add deadline and sign-off details here once known.
 
 ---
-style: dark
+style: green
 ---
 Weeks 6 – 7 · in duos {.kicker}
 

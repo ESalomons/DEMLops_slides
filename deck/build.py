@@ -174,8 +174,9 @@ class Ctx:
 
 
 # ---------------------------------------------------------------- building
-def build(folder):
-    """Build folder/index.html. Returns (slide count, warnings). Raises BuildError with all problems."""
+def render(folder):
+    """Turn folder/slides.md into slide HTML. Used by this script and by reveal/build_reveal.py.
+    Returns (title, agenda, [section html], warnings). Raises BuildError with all problems."""
     src_file = folder / 'slides.md'
     if not src_file.is_file():
         raise BuildError(f'{src_file} not found')
@@ -223,7 +224,12 @@ def build(folder):
             errors.append(f'{where}: {e}')
     if errors:
         raise BuildError('\n'.join(errors))
+    return cfg['deck'], agenda, out, warnings
 
+
+def build(folder):
+    """Build folder/index.html. Returns (slide count, warnings). Raises BuildError with all problems."""
+    title, agenda, out, warnings = render(folder)
     css = (THEME / 'deck.css').read_text(encoding='utf-8')
     js = (THEME / 'deck.js').read_text(encoding='utf-8')
     agenda_js = json.dumps([{'id': k, 'label': v} for k, v in agenda], ensure_ascii=False)
@@ -233,7 +239,7 @@ def build(folder):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{H.escape(cfg["deck"])}</title>
+<title>{H.escape(title)}</title>
 <style>
 {css}
 </style>
