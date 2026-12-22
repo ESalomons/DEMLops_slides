@@ -1,0 +1,32 @@
+<svg viewBox="0 0 1300 560" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <!-- many systems write to Kafka (left) and many read from it (right) -->
+  <g stroke-width="4" fill="none" style="stroke:var(--teal)">
+    <path class="flow" d="M300,90 C420,90 450,200 520,240"/>
+    <path class="flow" d="M300,280 H500"/>
+    <path class="flow" d="M300,470 C420,470 450,360 520,320"/>
+    <path class="flow" d="M780,240 C850,200 880,90 1000,90"/>
+    <path class="flow" d="M800,280 H1000"/>
+    <path class="flow" d="M780,320 C850,360 880,470 1000,470"/>
+  </g>
+  <g font-size="20" font-weight="800" letter-spacing="2" style="fill:var(--muted)">
+    <text x="160" y="30" text-anchor="middle">WRITE (PRODUCERS)</text>
+    <text x="1140" y="30" text-anchor="middle">READ (CONSUMERS)</text>
+  </g>
+  <!-- sources -->
+  <g stroke-width="3" style="fill:var(--paper);stroke:var(--teal)">
+    <rect x="20" y="50" width="280" height="80" rx="18"/><rect x="20" y="240" width="280" height="80" rx="18"/><rect x="20" y="430" width="280" height="80" rx="18"/>
+    <rect x="1000" y="50" width="280" height="80" rx="18"/><rect x="1000" y="240" width="280" height="80" rx="18"/><rect x="1000" y="430" width="280" height="80" rx="18"/>
+  </g>
+  <g font-size="28" font-weight="700" text-anchor="middle" style="fill:var(--ink)">
+    <text x="160" y="100">Web shop</text><text x="160" y="290">Mobile app</text><text x="160" y="480">IoT sensors</text>
+    <text x="1140" y="100">Dashboard</text><text x="1140" y="290">ML training</text><text x="1140" y="480">S3 storage</text>
+  </g>
+  <!-- Kafka cluster in the middle: three brokers -->
+  <circle cx="650" cy="280" r="160" style="fill:var(--ink)"/>
+  <circle cx="650" cy="280" r="160" fill="none" stroke-width="3" stroke-dasharray="6 10" style="stroke:var(--teal-x)"/>
+  <g style="fill:var(--ink-4)">
+    <rect x="575" y="200" width="40" height="110" rx="8"/><rect x="630" y="200" width="40" height="110" rx="8"/><rect x="685" y="200" width="40" height="110" rx="8"/>
+  </g>
+  <text x="650" y="175" font-size="40" font-weight="800" text-anchor="middle" style="fill:#fff">Kafka</text>
+  <text x="650" y="350" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="2" style="fill:var(--teal-x)">CLUSTER</text>
+</svg>

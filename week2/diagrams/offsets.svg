@@ -1,0 +1,27 @@
+<svg viewBox="0 0 1400 340" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="of-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" style="fill:var(--ink-2)"/></marker></defs>
+  <text x="40" y="40" font-size="22" font-weight="800" letter-spacing="3" style="fill:var(--muted)">TOPIC clicks · PARTITION 0</text>
+  <!-- records, numbered in order: the offset -->
+  <g stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)">
+    <rect x="40" y="70" width="130" height="110" rx="12"/><rect x="186" y="70" width="130" height="110" rx="12"/>
+    <rect x="332" y="70" width="130" height="110" rx="12"/><rect x="478" y="70" width="130" height="110" rx="12"/>
+    <rect x="624" y="70" width="130" height="110" rx="12"/><rect x="770" y="70" width="130" height="110" rx="12"/>
+    <rect x="916" y="70" width="130" height="110" rx="12"/>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="48" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="105" y="142">0</text><text x="251" y="142">1</text><text x="397" y="142">2</text><text x="543" y="142">3</text>
+    <text x="689" y="142">4</text><text x="835" y="142">5</text><text x="981" y="142">6</text>
+  </g>
+  <!-- next write -->
+  <rect x="1062" y="70" width="130" height="110" rx="12" stroke-width="3" stroke-dasharray="10 7" style="fill:var(--paper);stroke:var(--grey)"/>
+  <text x="1127" y="142" font-family="SF Mono,Menlo,monospace" font-size="48" font-weight="800" text-anchor="middle" style="fill:var(--grey)">7</text>
+  <path d="M1350,125 H1206" stroke-width="3" marker-end="url(#of-ah)" style="stroke:var(--ink-2)"/>
+  <text x="1290" y="105" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink-2)">next write</text>
+  <!-- consumers each remember their own offset (click) -->
+  <g class="frag" font-size="22" font-weight="800" text-anchor="middle">
+    <path d="M397,198 l-16,26 h32z" style="fill:var(--coral)"/>
+    <text x="397" y="260" style="fill:var(--coral)">consumer A</text><text x="397" y="290" font-weight="600" style="fill:var(--ink-2)">is at offset 2</text>
+    <path d="M835,198 l-16,26 h32z" style="fill:var(--amber)"/>
+    <text x="835" y="260" style="fill:var(--amber)">consumer B</text><text x="835" y="290" font-weight="600" style="fill:var(--ink-2)">is at offset 5</text>
+  </g>
+</svg>

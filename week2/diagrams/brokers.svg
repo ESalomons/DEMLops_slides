@@ -1,0 +1,41 @@
+<svg viewBox="0 0 1400 480" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="br-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" style="fill:var(--ink-2)"/></marker></defs>
+  <!-- producer and consumer talk to all brokers at the same time -->
+  <g stroke-width="3" fill="none" style="stroke:var(--teal)">
+    <path class="flow" d="M230,240 C290,240 280,150 340,150"/><path class="flow" d="M230,240 H340"/><path class="flow" d="M230,240 C290,240 280,330 340,330"/>
+    <path class="flow" d="M1060,150 C1120,150 1110,240 1170,240"/><path class="flow" d="M1060,240 H1170"/><path class="flow" d="M1060,330 C1120,330 1110,240 1170,240"/>
+  </g>
+  <g stroke-width="3" style="fill:var(--paper)">
+    <rect x="20" y="205" width="210" height="70" rx="35" style="stroke:var(--teal)"/>
+    <rect x="1170" y="205" width="210" height="70" rx="35" style="stroke:var(--coral)"/>
+  </g>
+  <g font-size="24" font-weight="800" text-anchor="middle" letter-spacing="1">
+    <text x="125" y="249" style="fill:var(--teal-d)">PRODUCER</text><text x="1275" y="249" style="fill:var(--coral)">CONSUMER</text>
+  </g>
+  <!-- the cluster -->
+  <rect x="340" y="40" width="720" height="420" rx="20" stroke-width="3" style="fill:var(--mist);stroke:var(--ink-2)"/>
+  <rect x="580" y="16" width="240" height="48" rx="12" stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)"/>
+  <text x="700" y="50" font-size="24" font-weight="800" text-anchor="middle" letter-spacing="2" style="fill:var(--ink)">KAFKA CLUSTER</text>
+  <g stroke-width="2.5" stroke-dasharray="6 6" style="fill:var(--paper);stroke:var(--grey)">
+    <rect x="370" y="90" width="210" height="340" rx="14"/><rect x="595" y="90" width="210" height="340" rx="14"/><rect x="820" y="90" width="210" height="340" rx="14"/>
+  </g>
+  <g style="fill:var(--ink)"><rect x="370" y="90" width="210" height="48" rx="14"/><rect x="595" y="90" width="210" height="48" rx="14"/><rect x="820" y="90" width="210" height="48" rx="14"/></g>
+  <g font-size="22" font-weight="800" text-anchor="middle" letter-spacing="2" style="fill:#fff">
+    <text x="475" y="122">BROKER 1</text><text x="700" y="122">BROKER 2</text><text x="925" y="122">BROKER 3</text>
+  </g>
+  <!-- partitions of two topics, spread over the brokers -->
+  <g stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)">
+    <rect x="390" y="165" width="170" height="70" rx="10"/><rect x="615" y="165" width="170" height="70" rx="10"/><rect x="840" y="165" width="170" height="70" rx="10"/>
+  </g>
+  <g stroke-width="3" style="fill:var(--coral-l);stroke:var(--coral)">
+    <rect x="390" y="265" width="170" height="70" rx="10"/><rect x="615" y="265" width="170" height="70" rx="10"/>
+  </g>
+  <g font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="475" y="198">clicks</text><text x="700" y="198">clicks</text><text x="925" y="198">clicks</text>
+    <text x="475" y="298">uploads</text><text x="700" y="298">uploads</text>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">
+    <text x="475" y="222">partition 0</text><text x="700" y="222">partition 1</text><text x="925" y="222">partition 2</text>
+    <text x="475" y="322">partition 0</text><text x="700" y="322">partition 1</text>
+  </g>
+</svg>

@@ -6,7 +6,7 @@ presentations that work offline.
 | Week | Topic | Status |
 |---|---|---|
 | 1 | Introduction & Apache Airflow | [week1/slides.md](week1/slides.md) |
-| 2 | Kafka | PowerPoint only (`DEM-week2-Kafka.pptx`) |
+| 2 | Data ingestion with Kafka | [week2/slides.md](week2/slides.md) |
 | 3 | RustFS & DVC | PowerPoint only (`DEM-week3-RustFS-DVC.pptx`) |
 | 4 | Spark | PowerPoint only (`DEM-week4-Spark.pptx`) |
 | 5 | MLflow | PowerPoint only (`DEM-week5-MLFlow.pptx`) |
@@ -29,10 +29,10 @@ Then edit `week1/slides.md` and rebuild. `--watch` rebuilds on every save; refre
 deck/.venv/bin/python deck/build.py week1 --watch
 ```
 
-Start a new week (creates `week2/` with a starter `slides.md`):
+Start a new week (creates `week3/` with a starter `slides.md`):
 
 ```bash
-deck/.venv/bin/python deck/build.py new week2
+deck/.venv/bin/python deck/build.py new week3
 ```
 
 ## Two versions from one source

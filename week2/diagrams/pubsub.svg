@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1400 380" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="ps-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" style="fill:var(--ink-2)"/></marker></defs>
+  <!-- arrows (moving dashes show the data flowing) -->
+  <g stroke-width="4" fill="none" style="stroke:var(--teal)">
+    <path class="flow" d="M290,190 H410"/>
+    <path class="flow" d="M960,160 C1040,150 1030,90 1110,90"/>
+    <path class="flow" d="M960,220 C1040,230 1030,290 1110,290"/>
+  </g>
+  <g stroke-width="4" fill="none" marker-end="url(#ps-ah)" style="stroke:var(--ink-2)">
+    <path d="M400,190 H412"/><path d="M1100,90 H1112"/><path d="M1100,290 H1112"/>
+  </g>
+  <!-- producer -->
+  <rect x="40" y="145" width="250" height="90" rx="45" stroke-width="4" style="fill:var(--paper);stroke:var(--teal)"/>
+  <text x="165" y="201" font-size="32" font-weight="800" text-anchor="middle" style="fill:var(--teal-d)">Producer</text>
+  <text x="350" y="160" font-size="20" font-weight="800" text-anchor="middle" letter-spacing="2" style="fill:var(--muted)">PUBLISH</text>
+  <!-- the log -->
+  <g stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)">
+    <rect x="420" y="140" width="90" height="100" rx="8"/><rect x="510" y="140" width="90" height="100" rx="8"/>
+    <rect x="600" y="140" width="90" height="100" rx="8"/><rect x="690" y="140" width="90" height="100" rx="8"/>
+    <rect x="780" y="140" width="90" height="100" rx="8"/><rect x="870" y="140" width="90" height="100" rx="8"/>
+  </g>
+  <text x="690" y="120" font-size="22" font-weight="800" text-anchor="middle" letter-spacing="3" style="fill:var(--muted)">LOG</text>
+  <!-- each consumer keeps its own reading position -->
+  <g font-size="18" font-weight="800" text-anchor="middle">
+    <path d="M735,262 l-12,20 h24z" style="fill:var(--coral)"/><text x="735" y="308" style="fill:var(--coral)">C1 reads here</text>
+    <path d="M555,262 l-12,20 h24z" style="fill:var(--amber)"/><text x="555" y="308" style="fill:var(--amber)">C2 reads here</text>
+  </g>
+  <text x="1040" y="198" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="2" style="fill:var(--muted)">SUBSCRIBE</text>
+  <!-- consumers -->
+  <g stroke-width="4" style="fill:var(--paper)">
+    <rect x="1120" y="45" width="250" height="90" rx="45" style="stroke:var(--coral)"/>
+    <rect x="1120" y="245" width="250" height="90" rx="45" style="stroke:var(--amber)"/>
+  </g>
+  <g font-size="32" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="1245" y="101">Consumer 1</text><text x="1245" y="301">Consumer 2</text>
+  </g>
+</svg>
