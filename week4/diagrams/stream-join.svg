@@ -1,0 +1,23 @@
+<svg viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w4-sj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal-d)"/></marker></defs>
+  <!-- Impressions stream -->
+  <polygon points="20,66 376,66 376,48 424,96 376,144 376,126 20,126" stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <text x="200" y="103" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">(adId, impressionTime)</text>
+  <!-- Clicks stream -->
+  <polygon points="20,214 376,214 376,196 424,244 376,292 376,274 20,274" stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <text x="200" y="251" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">(adId, clickTime)</text>
+  <!-- State buffers -->
+  <rect x="444" y="14" width="176" height="58" rx="14" stroke-width="3" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <text x="532" y="39" font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--ink)">STATE BUFFER</text>
+  <text x="532" y="61" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">impressions</text>
+  <rect x="444" y="268" width="176" height="58" rx="14" stroke-width="3" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <text x="532" y="293" font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--ink)">STATE BUFFER</text>
+  <text x="532" y="315" font-size="15" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">clicks</text>
+  <!-- Join box -->
+  <rect x="444" y="88" width="176" height="164" rx="20" stroke-width="3" style="fill:var(--ink);stroke:var(--ink)"/>
+  <text x="532" y="166" font-size="28" font-weight="800" text-anchor="middle" style="fill:#fff">JOIN</text>
+  <text x="532" y="200" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--teal-x)">on adId</text>
+  <!-- Output joined stream -->
+  <polygon points="642,140 1054,140 1054,120 1106,170 1054,220 1054,200 642,200" stroke-width="3" style="fill:var(--green-l);stroke:var(--green)"/>
+  <text x="854" y="177" font-family="SF Mono,Menlo,monospace" font-size="17" font-weight="800" text-anchor="middle" style="fill:var(--ink)">(adId, impressionTime, clickTime)</text>
+</svg>

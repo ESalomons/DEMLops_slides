@@ -8,7 +8,7 @@ presentations that work offline.
 | 1 | Introduction & Apache Airflow | [week1/slides.md](week1/slides.md) |
 | 2 | Data ingestion with Kafka | [week2/slides.md](week2/slides.md) |
 | 3 | RustFS & DVC | [week3/slides.md](week3/slides.md) |
-| 4 | Spark | PowerPoint only (`DEM-week4-Spark.pptx`) |
+| 4 | Spark | [week4/slides.md](week4/slides.md) |
 | 5 | MLflow | PowerPoint only (`DEM-week5-MLFlow.pptx`) |
 
 The `.pptx` files are ignored by git (see `.gitignore`), so they are only on the computer they were made on.
@@ -29,10 +29,10 @@ Then edit `week1/slides.md` and rebuild. `--watch` rebuilds on every save; refre
 deck/.venv/bin/python deck/build.py week1 --watch
 ```
 
-Start a new week (creates `week4/` with a starter `slides.md`):
+Start a new week (creates `week5/` with a starter `slides.md`):
 
 ```bash
-deck/.venv/bin/python deck/build.py new week4
+deck/.venv/bin/python deck/build.py new week5
 ```
 
 ## Two versions from one source

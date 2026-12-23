@@ -1,0 +1,42 @@
+<svg viewBox="0 0 1120 380" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w4-ut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>
+  <!-- Left: Data stream -->
+  <text x="190" y="44" font-size="26" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Data stream</text>
+  <g stroke-width="2.5" style="fill:var(--amber-l);stroke:var(--amber)">
+    <rect x="40" y="76" width="28" height="72" rx="6"/>
+    <rect x="78" y="76" width="28" height="72" rx="6"/>
+    <rect x="116" y="76" width="28" height="72" rx="6"/>
+    <rect x="154" y="76" width="28" height="72" rx="6"/>
+    <polygon points="194,86 300,86 300,66 346,112 300,158 300,138 194,138"/>
+  </g>
+  <!-- Center: Unbounded table -->
+  <text x="590" y="44" font-size="26" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Unbounded table</text>
+  <!-- Existing rows -->
+  <g stroke-width="2" style="fill:var(--teal-l);stroke:var(--teal-d)">
+    <rect x="440" y="72" width="300" height="34"/>
+    <rect x="440" y="106" width="300" height="34"/>
+    <rect x="440" y="140" width="300" height="34"/>
+    <line x1="540" y1="72" x2="540" y2="174"/>
+    <line x1="640" y1="72" x2="640" y2="174"/>
+  </g>
+  <!-- Appended rows -->
+  <g stroke-width="2.5" style="fill:var(--amber-l);stroke:var(--amber)">
+    <rect x="440" y="196" width="300" height="34"/>
+    <rect x="440" y="242" width="300" height="34"/>
+    <rect x="440" y="288" width="300" height="34"/>
+    <line x1="540" y1="196" x2="540" y2="230"/><line x1="640" y1="196" x2="640" y2="230"/>
+    <line x1="540" y1="242" x2="540" y2="276"/><line x1="640" y1="242" x2="640" y2="276"/>
+    <line x1="540" y1="288" x2="540" y2="322"/><line x1="640" y1="288" x2="640" y2="322"/>
+  </g>
+  <!-- Curved arrows from stream batches to new rows -->
+  <g fill="none" stroke-width="2.5" marker-end="url(#w4-ut)" style="stroke:var(--ink-2)">
+    <path d="M168,148 C190,210 300,213 434,213"/>
+    <path d="M130,148 C150,256 280,259 434,259"/>
+    <path d="M92,148 C110,302 260,305 434,305"/>
+  </g>
+  <!-- Right explanation -->
+  <rect x="786" y="114" width="310" height="156" rx="20" stroke-width="3" style="fill:var(--mist);stroke:var(--teal)"/>
+  <text x="941" y="160" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">New data in stream</text>
+  <text x="941" y="198" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--teal-d)">=</text>
+  <text x="941" y="236" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">new rows appended</text>
+</svg>

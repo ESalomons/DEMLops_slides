@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1120 360" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs>
+    <marker id="w4-sw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker>
+    <marker id="w4-sw-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal-d)"/></marker>
+  </defs>
+  <!-- Labels -->
+  <text x="20" y="66" font-size="22" font-weight="800" style="fill:var(--ink)">Event time</text>
+  <text x="20" y="182" font-size="22" font-weight="800" style="fill:var(--teal-d)">Overlapping</text>
+  <text x="20" y="210" font-size="22" font-weight="800" style="fill:var(--teal-d)">windows</text>
+  <text x="20" y="242" font-size="16" font-weight="600" style="fill:var(--muted)">10 min length,</text>
+  <text x="20" y="264" font-size="16" font-weight="600" style="fill:var(--muted)">5 min slide</text>
+  <!-- Event time axis -->
+  <line x1="250" y1="60" x2="1090" y2="60" stroke-width="4" marker-end="url(#w4-sw)" style="stroke:var(--ink)"/>
+  <g font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="290" y="38">12:00</text><text x="490" y="38">12:05</text><text x="690" y="38">12:10</text><text x="890" y="38">12:15</text><text x="1050" y="38">12:20</text>
+  </g>
+  <!-- Event dots -->
+  <circle cx="370" cy="60" r="9" style="fill:var(--amber)"/>
+  <circle cx="570" cy="60" r="9" style="fill:var(--amber)"/>
+  <circle cx="810" cy="60" r="9" style="fill:var(--amber)"/>
+  <g font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--amber)">
+    <text x="370" y="92">12:02</text>
+    <text x="570" y="92">12:07</text>
+    <text x="810" y="92">12:13</text>
+  </g>
+  <!-- Overlapping 10 min windows sliding by 5 min -->
+  <g stroke-width="3" stroke-dasharray="9 6" style="fill:var(--teal-l);stroke:var(--teal-d)">
+    <rect x="290" y="140" width="400" height="50" rx="12"/>
+    <rect x="490" y="206" width="400" height="50" rx="12"/>
+    <rect x="690" y="272" width="380" height="50" rx="12"/>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="490" y="172">12:00 – 12:10</text>
+    <text x="690" y="238">12:05 – 12:15</text>
+    <text x="880" y="304">12:10 – 12:20</text>
+  </g>
+  <!-- Fan arrows: each event belongs to 2 windows -->
+  <g stroke-width="2.5" marker-end="url(#w4-sw-t)" style="stroke:var(--teal-d)">
+    <line x1="370" y1="100" x2="370" y2="136"/>
+    <line x1="570" y1="100" x2="570" y2="136"/>
+    <line x1="570" y1="100" x2="570" y2="202"/>
+    <line x1="810" y1="100" x2="810" y2="202"/>
+    <line x1="810" y1="100" x2="810" y2="268"/>
+  </g>
+</svg>

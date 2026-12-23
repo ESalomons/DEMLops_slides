@@ -1,0 +1,51 @@
+<svg viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs>
+    <marker id="w4-tw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker>
+    <marker id="w4-tw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--amber)"/></marker>
+    <marker id="w4-tw-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal-d)"/></marker>
+  </defs>
+  <!-- Labels -->
+  <text x="20" y="54" font-size="22" font-weight="800" style="fill:var(--ink)">Processing time</text>
+  <text x="20" y="204" font-size="22" font-weight="800" style="fill:var(--ink)">Event time</text>
+  <text x="20" y="286" font-size="22" font-weight="800" style="fill:var(--teal-d)">Tumbling windows</text>
+  <!-- Processing time axis -->
+  <line x1="250" y1="46" x2="1090" y2="46" stroke-width="3.5" marker-end="url(#w4-tw)" style="stroke:var(--grey)"/>
+  <g font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--muted)">
+    <text x="290" y="28">12:00</text><text x="530" y="28">12:05</text><text x="770" y="28">12:10</text><text x="1010" y="28">12:15</text>
+  </g>
+  <!-- Events arriving -->
+  <g font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="406" y="80" width="160" height="40" rx="8" stroke-width="2.5" style="fill:var(--amber-l);stroke:var(--amber)"/><text x="486" y="106" style="fill:var(--ink)">12:02 · dev1</text>
+    <rect x="720" y="80" width="160" height="40" rx="8" stroke-width="2.5" style="fill:var(--amber-l);stroke:var(--amber)"/><text x="800" y="106" style="fill:var(--ink)">12:07 · dev1</text>
+    <rect x="920" y="80" width="160" height="40" rx="8" stroke-width="2.5" style="fill:var(--amber-l);stroke:var(--amber)"/><text x="1000" y="106" style="fill:var(--ink)">12:13 · dev3</text>
+  </g>
+  <g stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#w4-tw)" style="stroke:var(--grey)">
+    <line x1="486" y1="48" x2="486" y2="76"/>
+    <line x1="800" y1="48" x2="800" y2="76"/>
+    <line x1="1000" y1="48" x2="1000" y2="76"/>
+  </g>
+  <!-- Event time axis -->
+  <line x1="250" y1="196" x2="1090" y2="196" stroke-width="4" marker-end="url(#w4-tw)" style="stroke:var(--ink)"/>
+  <g font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="290" y="178">12:00</text><text x="530" y="178">12:05</text><text x="770" y="178">12:10</text><text x="1010" y="178">12:15</text>
+  </g>
+  <!-- Arrows to event time -->
+  <line x1="486" y1="120" x2="386" y2="190" stroke-width="3" marker-end="url(#w4-tw-a)" style="stroke:var(--amber)"/>
+  <line x1="800" y1="120" x2="626" y2="190" stroke-width="3" marker-end="url(#w4-tw-a)" style="stroke:var(--amber)"/>
+  <line x1="1000" y1="120" x2="914" y2="190" stroke-width="3" marker-end="url(#w4-tw-a)" style="stroke:var(--amber)"/>
+  <!-- Non-overlapping windows -->
+  <g stroke-width="3" stroke-dasharray="9 6" style="fill:var(--teal-l);stroke:var(--teal-d)">
+    <rect x="290" y="250" width="232" height="58" rx="12"/>
+    <rect x="534" y="250" width="232" height="58" rx="12"/>
+    <rect x="778" y="250" width="232" height="58" rx="12"/>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="406" y="286">12:00 – 12:05</text>
+    <text x="650" y="286">12:05 – 12:10</text>
+    <text x="894" y="286">12:10 – 12:15</text>
+  </g>
+  <!-- Arrows into windows -->
+  <line x1="386" y1="202" x2="406" y2="246" stroke-width="3" marker-end="url(#w4-tw-t)" style="stroke:var(--teal-d)"/>
+  <line x1="626" y1="202" x2="650" y2="246" stroke-width="3" marker-end="url(#w4-tw-t)" style="stroke:var(--teal-d)"/>
+  <line x1="914" y1="202" x2="894" y2="246" stroke-width="3" marker-end="url(#w4-tw-t)" style="stroke:var(--teal-d)"/>
+</svg>

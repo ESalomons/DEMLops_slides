@@ -1,0 +1,33 @@
+<svg viewBox="0 0 1180 420" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w4-se" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal-d)"/></marker></defs>
+  <!-- Left sources -->
+  <rect x="20" y="78" width="250" height="110" rx="18" stroke-width="3" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <text x="145" y="120" font-size="21" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Streaming sources</text>
+  <text x="145" y="152" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">Kafka · Kinesis · Sockets</text>
+  <rect x="20" y="232" width="250" height="110" rx="18" stroke-width="3" style="fill:var(--mist);stroke:var(--grey)"/>
+  <text x="145" y="274" font-size="21" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Static sources</text>
+  <text x="145" y="306" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">Parquet · DBs · S3 / RustFS</text>
+  <!-- Arrows in -->
+  <path d="M276,133 L386,184" fill="none" stroke-width="4" class="flow" marker-end="url(#w4-se)" style="stroke:var(--teal-d)"/>
+  <path d="M276,287 L386,236" fill="none" stroke-width="4" class="flow" marker-end="url(#w4-se)" style="stroke:var(--teal-d)"/>
+  <!-- Center Spark Streaming -->
+  <rect x="394" y="156" width="392" height="108" rx="22" stroke-width="3" style="fill:var(--teal);stroke:var(--teal-d)"/>
+  <text x="590" y="220" font-size="30" font-weight="800" text-anchor="middle" style="fill:#fff">Spark Streaming</text>
+  <!-- MLlib above -->
+  <rect x="446" y="20" width="288" height="82" rx="18" stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)"/>
+  <text x="590" y="56" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">MLlib</text>
+  <text x="590" y="84" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--muted)">Train &amp; score models live</text>
+  <line x1="590" y1="150" x2="590" y2="108" stroke-width="3" marker-start="url(#w4-se)" marker-end="url(#w4-se)" style="stroke:var(--teal-d)"/>
+  <!-- Spark SQL below -->
+  <rect x="446" y="318" width="288" height="82" rx="18" stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)"/>
+  <text x="590" y="354" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Spark SQL</text>
+  <text x="590" y="382" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--muted)">Query streams with DataFrames</text>
+  <line x1="590" y1="270" x2="590" y2="312" stroke-width="3" marker-start="url(#w4-se)" marker-end="url(#w4-se)" style="stroke:var(--teal-d)"/>
+  <!-- Arrow out -->
+  <path d="M792,210 H898" fill="none" stroke-width="4" class="flow" marker-end="url(#w4-se)" style="stroke:var(--teal-d)"/>
+  <!-- Right sinks -->
+  <rect x="906" y="140" width="254" height="140" rx="18" stroke-width="3" style="fill:var(--green-l);stroke:var(--green)"/>
+  <text x="1033" y="188" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Storage sinks</text>
+  <text x="1033" y="220" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">Parquet · Kafka · JDBC</text>
+  <text x="1033" y="246" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">Elastic · Cassandra · Console</text>
+</svg>

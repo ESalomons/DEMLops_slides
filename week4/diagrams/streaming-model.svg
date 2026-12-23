@@ -1,0 +1,61 @@
+<svg viewBox="0 -20 1240 450" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w4-sm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>
+  <!-- Left: Batch-like query -->
+  <g font-size="19" font-weight="700" text-anchor="end" style="fill:var(--ink)">
+    <text x="150" y="114">Input Table</text>
+    <text x="150" y="210">User Query</text>
+    <text x="150" y="302">Result Table</text>
+  </g>
+  <rect x="176" y="70" width="76" height="72" rx="10" stroke-width="3" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <circle cx="214" cy="204" r="32" stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <rect x="176" y="264" width="76" height="66" rx="10" stroke-width="3" style="fill:var(--green-l);stroke:var(--green)"/>
+  <line x1="214" y1="142" x2="214" y2="168" stroke-width="3" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <line x1="214" y1="236" x2="214" y2="260" stroke-width="3" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <text x="200" y="376" font-size="20" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Batch-like query</text>
+  <text x="200" y="402" font-size="16" text-anchor="middle" style="fill:var(--muted)">written once</text>
+  <!-- Planner arrow -->
+  <polygon points="282,192 366,192 366,174 410,204 366,234 366,216 282,216" style="fill:var(--mist-2);stroke:var(--grey)" stroke-width="2"/>
+  <text x="344" y="260" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">Spark SQL</text>
+  <text x="344" y="282" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">Planner</text>
+  <!-- Right: Incremental execution -->
+  <g font-size="18" font-weight="700" text-anchor="end" style="fill:var(--ink)">
+    <text x="612" y="54">System Time</text>
+    <text x="612" y="114">Input Table</text>
+    <text x="612" y="210">Incremental Query</text>
+    <text x="612" y="294">Result Table</text>
+    <text x="612" y="370">Output</text>
+  </g>
+  <line x1="636" y1="48" x2="1196" y2="48" stroke-width="4" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <text x="910" y="6" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="2" style="fill:var(--teal-d)">TRIGGERS</text>
+  <!-- Trigger 1 -->
+  <text x="720" y="40" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">t = 1</text>
+  <line x1="720" y1="48" x2="720" y2="74" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <rect x="688" y="80" width="64" height="44" rx="8" stroke-width="2.5" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <circle cx="720" cy="204" r="28" stroke-width="2.5" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <rect x="688" y="264" width="64" height="50" rx="8" stroke-width="2.5" style="fill:var(--green-l);stroke:var(--green)"/>
+  <rect x="688" y="340" width="64" height="44" rx="8" stroke-width="2.5" style="fill:var(--coral-l);stroke:var(--coral)"/>
+  <line x1="720" y1="124" x2="720" y2="172" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <line x1="720" y1="232" x2="720" y2="260" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <line x1="720" y1="314" x2="720" y2="336" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <!-- Trigger 2 -->
+  <text x="910" y="40" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">t = 2</text>
+  <line x1="910" y1="48" x2="910" y2="74" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <rect x="878" y="80" width="64" height="62" rx="8" stroke-width="2.5" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <circle cx="910" cy="204" r="28" stroke-width="2.5" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <rect x="878" y="264" width="64" height="50" rx="8" stroke-width="2.5" style="fill:var(--green-l);stroke:var(--green)"/>
+  <rect x="878" y="340" width="64" height="44" rx="8" stroke-width="2.5" style="fill:var(--coral-l);stroke:var(--coral)"/>
+  <line x1="910" y1="142" x2="910" y2="172" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <line x1="910" y1="232" x2="910" y2="260" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <line x1="910" y1="314" x2="910" y2="336" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <!-- Trigger 3 -->
+  <text x="1100" y="40" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink)">t = 3</text>
+  <line x1="1100" y1="48" x2="1100" y2="74" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <rect x="1068" y="80" width="64" height="80" rx="8" stroke-width="2.5" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <circle cx="1100" cy="204" r="28" stroke-width="2.5" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <rect x="1068" y="264" width="64" height="50" rx="8" stroke-width="2.5" style="fill:var(--green-l);stroke:var(--green)"/>
+  <rect x="1068" y="340" width="64" height="44" rx="8" stroke-width="2.5" style="fill:var(--coral-l);stroke:var(--coral)"/>
+  <line x1="1100" y1="160" x2="1100" y2="172" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <line x1="1100" y1="232" x2="1100" y2="260" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <line x1="1100" y1="314" x2="1100" y2="336" stroke-width="2.5" marker-end="url(#w4-sm)" style="stroke:var(--ink-2)"/>
+  <text x="910" y="416" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--teal-d)">Incremental execution on streaming data</text>
+</svg>

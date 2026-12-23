@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1160 390" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w4-ld" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>
+  <!-- Labels -->
+  <text x="20" y="102" font-size="22" font-weight="800" style="fill:var(--ink)">Input stream</text>
+  <text x="20" y="182" font-size="22" font-weight="800" style="fill:var(--ink)">Processing time</text>
+  <text x="20" y="294" font-size="22" font-weight="800" style="fill:var(--ink)">Window counts</text>
+  <!-- Processing axis -->
+  <line x1="230" y1="174" x2="1130" y2="174" stroke-width="4" marker-end="url(#w4-ld)" style="stroke:var(--ink-2)"/>
+  <!-- Stream arrow bg -->
+  <polygon points="230,82 1080,82 1080,66 1126,96 1080,126 1080,110 230,110" style="fill:var(--amber-l)"/>
+  <!-- Late annotation -->
+  <text x="970" y="28" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--coral)">Late! Generated 12:04,</text>
+  <text x="970" y="50" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--coral)">arrived at 12:11</text>
+  <!-- Trigger 12:05 -->
+  <text x="360" y="160" font-family="SF Mono,Menlo,monospace" font-size="20" font-weight="800" text-anchor="middle" style="fill:var(--ink)">12:05</text>
+  <rect x="276" y="64" width="168" height="64" rx="8" stroke-width="2.5" style="fill:var(--paper);stroke:var(--amber)"/>
+  <text x="360" y="90" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--ink)">12:02 · dev1</text>
+  <text x="360" y="116" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--ink)">12:03 · dev2</text>
+  <line x1="360" y1="178" x2="360" y2="216" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#w4-ld)" style="stroke:var(--grey)"/>
+  <rect x="234" y="222" width="252" height="72" rx="10" stroke-width="2.5" style="fill:var(--green-l);stroke:var(--green)"/>
+  <text x="360" y="252" font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">12:00–12:10 | dev1 | 1</text>
+  <text x="360" y="280" font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">12:00–12:10 | dev2 | 1</text>
+  <!-- Trigger 12:10 -->
+  <text x="664" y="160" font-family="SF Mono,Menlo,monospace" font-size="20" font-weight="800" text-anchor="middle" style="fill:var(--ink)">12:10</text>
+  <rect x="580" y="64" width="168" height="64" rx="8" stroke-width="2.5" style="fill:var(--paper);stroke:var(--amber)"/>
+  <text x="664" y="90" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--ink)">12:06 · dev3</text>
+  <text x="664" y="116" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--ink)">12:07 · dev1</text>
+  <line x1="664" y1="178" x2="664" y2="216" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#w4-ld)" style="stroke:var(--grey)"/>
+  <rect x="538" y="222" width="252" height="100" rx="10" stroke-width="2.5" style="fill:var(--green-l);stroke:var(--green)"/>
+  <text x="664" y="252" font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="800" text-anchor="middle" style="fill:var(--ink)">12:00–12:10 | dev1 | 2</text>
+  <text x="664" y="280" font-family="SF Mono,Menlo,monospace" font-size="15" text-anchor="middle" style="fill:var(--muted)">12:00–12:10 | dev2 | 1</text>
+  <text x="664" y="308" font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="800" text-anchor="middle" style="fill:var(--ink)">12:00–12:10 | dev3 | 1</text>
+  <!-- Trigger 12:15 -->
+  <text x="970" y="160" font-family="SF Mono,Menlo,monospace" font-size="20" font-weight="800" text-anchor="middle" style="fill:var(--ink)">12:15</text>
+  <rect x="886" y="64" width="168" height="64" rx="8" stroke-width="3" style="fill:var(--coral-l);stroke:var(--coral)"/>
+  <text x="970" y="90" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--coral)">12:04 · dev2</text>
+  <text x="970" y="116" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--ink)">12:13 · dev3</text>
+  <line x1="970" y1="178" x2="970" y2="216" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#w4-ld)" style="stroke:var(--grey)"/>
+  <rect x="844" y="222" width="252" height="100" rx="10" stroke-width="2.5" style="fill:var(--green-l);stroke:var(--green)"/>
+  <text x="970" y="252" font-family="SF Mono,Menlo,monospace" font-size="15" text-anchor="middle" style="fill:var(--muted)">12:00–12:10 | dev1 | 2</text>
+  <text x="970" y="280" font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="800" text-anchor="middle" style="fill:var(--coral)">12:00–12:10 | dev2 | 2</text>
+  <text x="970" y="308" font-family="SF Mono,Menlo,monospace" font-size="15" text-anchor="middle" style="fill:var(--muted)">12:00–12:10 | dev3 | 1</text>
+  <text x="970" y="358" font-size="17" font-weight="800" text-anchor="middle" style="fill:var(--coral)">Old window updated with late data</text>
+</svg>
