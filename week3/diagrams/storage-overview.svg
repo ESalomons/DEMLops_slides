@@ -1,0 +1,53 @@
+<svg viewBox="0 0 1320 330" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <!-- Data Warehouse -->
+  <g>
+    <rect x="20" y="30" width="380" height="270" rx="22" stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)"/>
+    <rect x="20" y="30" width="380" height="58" rx="20" style="fill:var(--ink)"/>
+    <rect x="20" y="64" width="380" height="24" style="fill:var(--ink)"/>
+    <text x="210" y="68" font-size="24" font-weight="800" text-anchor="middle" style="fill:#fff">DATA WAREHOUSE</text>
+    <!-- warehouse building icon -->
+    <g stroke-width="3" fill="none" style="stroke:var(--ink-2)">
+      <path d="M150,152 L210,116 L270,152 V214 H150 Z"/>
+      <rect x="176" y="168" width="24" height="46"/>
+      <rect x="220" y="168" width="24" height="46"/>
+    </g>
+    <text x="210" y="250" font-size="21" font-weight="700" text-anchor="middle" style="fill:var(--ink)">Structured · SQL · ACID</text>
+    <text x="210" y="278" font-size="18" text-anchor="middle" style="fill:var(--muted)">BI dashboards &amp; reporting</text>
+  </g>
+  <!-- vs badge -->
+  <circle cx="430" cy="165" r="24" style="fill:var(--mist-2)"/>
+  <text x="430" y="172" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink-2)">vs</text>
+  <!-- Data Lake -->
+  <g>
+    <rect x="470" y="30" width="380" height="270" rx="22" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+    <rect x="470" y="30" width="380" height="58" rx="20" style="fill:var(--teal)"/>
+    <rect x="470" y="64" width="380" height="24" style="fill:var(--teal)"/>
+    <text x="660" y="68" font-size="24" font-weight="800" text-anchor="middle" style="fill:#fff">DATA LAKE</text>
+    <!-- lake waves icon -->
+    <g stroke-width="4" fill="none" stroke-linecap="round" style="stroke:var(--teal-d)">
+      <path d="M590,145 Q615,125 640,145 T690,145 T730,145"/>
+      <path d="M590,175 Q615,155 640,175 T690,175 T730,175"/>
+      <path d="M590,205 Q615,185 640,205 T690,205 T730,205"/>
+    </g>
+    <text x="660" y="250" font-size="21" font-weight="700" text-anchor="middle" style="fill:var(--ink)">Raw · All formats · Cheap</text>
+    <text x="660" y="278" font-size="18" text-anchor="middle" style="fill:var(--muted)">ML, exploration &amp; history</text>
+  </g>
+  <!-- vs badge -->
+  <circle cx="880" cy="165" r="24" style="fill:var(--mist-2)"/>
+  <text x="880" y="172" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--ink-2)">vs</text>
+  <!-- Data Lakehouse -->
+  <g>
+    <rect x="920" y="30" width="380" height="270" rx="22" stroke-width="3" style="fill:var(--paper);stroke:var(--green)"/>
+    <rect x="920" y="30" width="380" height="58" rx="20" style="fill:var(--green)"/>
+    <rect x="920" y="64" width="380" height="24" style="fill:var(--green)"/>
+    <text x="1110" y="68" font-size="24" font-weight="800" text-anchor="middle" style="fill:#fff">DATA LAKEHOUSE</text>
+    <!-- layered lakehouse icon -->
+    <g stroke-width="3" fill="none" style="stroke:var(--green)">
+      <path d="M1050,148 L1110,116 L1170,148 Z"/>
+      <rect x="1050" y="156" width="120" height="24" rx="5" style="fill:var(--green-l)"/>
+      <path d="M1050,202 Q1070,188 1090,202 T1130,202 T1170,202" stroke-linecap="round"/>
+    </g>
+    <text x="1110" y="250" font-size="21" font-weight="700" text-anchor="middle" style="fill:var(--ink)">Lake + ACID layer</text>
+    <text x="1110" y="278" font-size="18" text-anchor="middle" style="fill:var(--muted)">One platform for BI &amp; ML</text>
+  </g>
+</svg>

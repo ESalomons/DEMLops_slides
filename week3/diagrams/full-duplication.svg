@@ -1,0 +1,62 @@
+<svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w3-fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal-d)"/></marker></defs>
+  <!-- Folder label -->
+  <g transform="translate(20,256)">
+    <path d="M0,12 Q0,0 12,0 H34 L44,12 H76 Q88,12 88,24 V54 Q88,64 78,64 H10 Q0,64 0,54 Z" style="fill:var(--ink)"/>
+    <text x="44" y="88" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">users/</text>
+  </g>
+  <!-- Timeline -->
+  <path d="M126,294 H790" stroke-width="4" marker-end="url(#w3-fd)" style="stroke:var(--teal-d)"/>
+  <!-- Copy 1: 2021-11-20 -->
+  <g>
+    <line x1="220" y1="278" x2="220" y2="310" stroke-width="4" style="stroke:var(--teal-d)"/>
+    <text x="220" y="346" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--ink)">dt=2021-11-20/</text>
+    <!-- full table copy -->
+    <g transform="translate(150,70)">
+      <rect x="0" y="0" width="140" height="140" rx="14" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+      <rect x="0" y="0" width="140" height="28" rx="12" style="fill:var(--teal)"/>
+      <rect x="0" y="16" width="140" height="12" style="fill:var(--teal)"/>
+      <g style="fill:var(--teal-l)">
+        <rect x="14" y="42" width="32" height="22" rx="4"/><rect x="54" y="42" width="32" height="22" rx="4"/><rect x="94" y="42" width="32" height="22" rx="4"/>
+        <rect x="14" y="72" width="32" height="22" rx="4"/><rect x="54" y="72" width="32" height="22" rx="4"/><rect x="94" y="72" width="32" height="22" rx="4"/>
+        <rect x="14" y="102" width="32" height="22" rx="4"/><rect x="54" y="102" width="32" height="22" rx="4"/><rect x="94" y="102" width="32" height="22" rx="4"/>
+      </g>
+    </g>
+    <text x="220" y="54" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--muted)">100 GB</text>
+  </g>
+  <!-- Copy 2: 2021-11-21 -->
+  <g>
+    <line x1="440" y1="278" x2="440" y2="310" stroke-width="4" style="stroke:var(--teal-d)"/>
+    <text x="440" y="346" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--ink)">dt=2021-11-21/</text>
+    <g transform="translate(370,70)">
+      <rect x="0" y="0" width="140" height="140" rx="14" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+      <rect x="0" y="0" width="140" height="28" rx="12" style="fill:var(--teal)"/>
+      <rect x="0" y="16" width="140" height="12" style="fill:var(--teal)"/>
+      <g style="fill:var(--teal-l)">
+        <rect x="14" y="42" width="32" height="22" rx="4"/><rect x="54" y="42" width="32" height="22" rx="4"/>
+        <rect x="14" y="72" width="32" height="22" rx="4"/><rect x="54" y="72" width="32" height="22" rx="4"/><rect x="94" y="72" width="32" height="22" rx="4"/>
+        <rect x="14" y="102" width="32" height="22" rx="4"/><rect x="54" y="102" width="32" height="22" rx="4"/><rect x="94" y="102" width="32" height="22" rx="4"/>
+      </g>
+      <rect x="94" y="42" width="32" height="22" rx="4" style="fill:var(--coral)"/>
+    </g>
+    <text x="440" y="54" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--coral)">+100 GB</text>
+  </g>
+  <!-- Copy 3: 2021-11-22 -->
+  <g>
+    <line x1="660" y1="278" x2="660" y2="310" stroke-width="4" style="stroke:var(--teal-d)"/>
+    <text x="660" y="346" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--ink)">dt=2021-11-22/</text>
+    <g transform="translate(590,70)">
+      <rect x="0" y="0" width="140" height="140" rx="14" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+      <rect x="0" y="0" width="140" height="28" rx="12" style="fill:var(--teal)"/>
+      <rect x="0" y="16" width="140" height="12" style="fill:var(--teal)"/>
+      <g style="fill:var(--teal-l)">
+        <rect x="54" y="42" width="32" height="22" rx="4"/>
+        <rect x="14" y="72" width="32" height="22" rx="4"/><rect x="54" y="72" width="32" height="22" rx="4"/><rect x="94" y="72" width="32" height="22" rx="4"/>
+        <rect x="14" y="102" width="32" height="22" rx="4"/><rect x="54" y="102" width="32" height="22" rx="4"/><rect x="94" y="102" width="32" height="22" rx="4"/>
+      </g>
+      <rect x="14" y="42" width="32" height="22" rx="4" style="fill:var(--amber)"/>
+      <rect x="94" y="42" width="32" height="22" rx="4" style="fill:var(--coral)"/>
+    </g>
+    <text x="660" y="54" font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--coral)">+100 GB</text>
+  </g>
+</svg>

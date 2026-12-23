@@ -1,0 +1,83 @@
+<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w3-vp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>
+  <!-- Column headers -->
+  <g font-size="26" font-weight="800" text-anchor="middle" letter-spacing="2" style="fill:var(--ink)">
+    <text x="130" y="46">CODE</text>
+    <text x="380" y="46">DATA</text>
+    <text x="630" y="46">MODEL</text>
+  </g>
+  <g stroke-width="3" style="stroke:var(--ink-2)">
+    <line x1="76" y1="56" x2="184" y2="56"/>
+    <line x1="326" y1="56" x2="434" y2="56"/>
+    <line x1="576" y1="56" x2="684" y2="56"/>
+  </g>
+  <!-- Icons -->
+  <text x="130" y="114" font-family="SF Mono,Menlo,monospace" font-size="44" font-weight="800" text-anchor="middle" style="fill:var(--ink-2)">&lt;/&gt;</text>
+  <!-- Cylinder for data -->
+  <g stroke-width="3" fill="none" style="stroke:var(--ink-2)">
+    <ellipse cx="380" cy="84" rx="34" ry="12" style="fill:var(--mist)"/>
+    <path d="M346,84 V116 C346,123 414,123 414,116 V84"/>
+    <path d="M346,100 C346,107 414,107 414,100"/>
+  </g>
+  <!-- Cube/network for model -->
+  <g stroke-width="3" fill="none" style="stroke:var(--ink-2)">
+    <polygon points="630,72 664,90 664,120 630,136 596,120 596,90" style="fill:var(--mist)"/>
+    <line x1="630" y1="72" x2="630" y2="136"/>
+    <line x1="596" y1="90" x2="630" y2="106"/>
+    <line x1="664" y1="90" x2="630" y2="106"/>
+  </g>
+  <!-- Vertical history edges -->
+  <g stroke-width="3" fill="none" style="stroke:var(--ink-2)">
+    <line x1="100" y1="204" x2="100" y2="306" marker-end="url(#w3-vp)"/>
+    <line x1="120" y1="196" x2="196" y2="254" marker-end="url(#w3-vp)"/>
+    <line x1="196" y1="292" x2="124" y2="324" marker-end="url(#w3-vp)"/>
+    <line x1="100" y1="364" x2="100" y2="412" marker-end="url(#w3-vp)"/>
+    <line x1="380" y1="204" x2="380" y2="288" marker-end="url(#w3-vp)"/>
+    <line x1="380" y1="348" x2="380" y2="412" marker-end="url(#w3-vp)"/>
+    <line x1="630" y1="204" x2="630" y2="412" marker-end="url(#w3-vp)"/>
+  </g>
+  <!-- Experiment 1 highlight (fragment 1) -->
+  <g class="frag" data-f="1">
+    <path d="M236,272 L354,318 L604,178" fill="none" stroke-width="4" stroke-dasharray="10 7" style="stroke:var(--coral)"/>
+  </g>
+  <!-- Experiment 2 highlight (fragment 2) -->
+  <g class="frag" data-f="2">
+    <path d="M126,440 H604" fill="none" stroke-width="4" stroke-dasharray="10 7" style="stroke:var(--teal)"/>
+  </g>
+  <!-- Base nodes -->
+  <g stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)">
+    <circle cx="100" cy="178" r="27"/>
+    <circle cx="100" cy="336" r="27"/>
+    <circle cx="380" cy="178" r="27"/>
+  </g>
+  <!-- Experiment 1 nodes -->
+  <g stroke-width="3" style="fill:var(--coral-l);stroke:var(--coral)">
+    <circle cx="212" cy="272" r="27"/>
+    <circle cx="380" cy="318" r="27"/>
+    <circle cx="630" cy="178" r="27"/>
+  </g>
+  <!-- Experiment 2 nodes -->
+  <g stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)">
+    <circle cx="100" cy="440" r="27"/>
+    <circle cx="380" cy="440" r="27"/>
+    <circle cx="630" cy="440" r="27"/>
+  </g>
+  <!-- Version labels centered inside circles -->
+  <g font-family="SF Mono,Menlo,monospace" font-size="19" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="100" y="185">1.0</text>
+    <text x="212" y="279">1.1</text>
+    <text x="100" y="343">2.0</text>
+    <text x="100" y="447">3.0</text>
+    <text x="380" y="185">1.0</text>
+    <text x="380" y="325">2.0</text>
+    <text x="380" y="447">3.0</text>
+    <text x="630" y="185">1.0</text>
+    <text x="630" y="447">2.0</text>
+  </g>
+  <!-- Legend -->
+  <rect x="60" y="492" width="640" height="54" rx="14" stroke-width="2" style="fill:var(--mist);stroke:var(--grey-l)"/>
+  <rect x="136" y="507" width="24" height="24" rx="6" stroke-width="2.5" style="fill:var(--coral-l);stroke:var(--coral)"/>
+  <text x="172" y="527" font-size="21" font-weight="700" style="fill:var(--ink)">Experiment 1</text>
+  <rect x="436" y="507" width="24" height="24" rx="6" stroke-width="2.5" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <text x="472" y="527" font-size="21" font-weight="700" style="fill:var(--ink)">Experiment 2</text>
+</svg>

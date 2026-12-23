@@ -1,0 +1,52 @@
+<svg viewBox="0 0 840 420" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs>
+    <marker id="w3-dv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker>
+    <marker id="w3-dv-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal-d)"/></marker>
+  </defs>
+  <!-- Workspace box -->
+  <rect x="20" y="96" width="230" height="240" rx="20" stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)"/>
+  <rect x="20" y="96" width="230" height="50" rx="18" style="fill:var(--ink)"/>
+  <rect x="20" y="128" width="230" height="18" style="fill:var(--ink)"/>
+  <text x="135" y="129" font-size="20" font-weight="800" text-anchor="middle" style="fill:#fff">WORKSPACE</text>
+  <g font-family="SF Mono,Menlo,monospace" font-size="17" font-weight="700" text-anchor="middle">
+    <rect x="44" y="168" width="182" height="44" rx="10" stroke-width="2.5" style="fill:var(--mist);stroke:var(--grey)"/>
+    <text x="135" y="196" style="fill:var(--ink)">train.py</text>
+    <rect x="44" y="222" width="182" height="44" rx="10" stroke-width="2.5" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+    <text x="135" y="250" style="fill:var(--ink)">data.dvc</text>
+    <rect x="44" y="276" width="182" height="44" rx="10" stroke-width="2.5" style="fill:var(--coral-l);stroke:var(--coral)"/>
+    <text x="135" y="304" style="fill:var(--ink)">data/ (5 GB)</text>
+  </g>
+  <!-- Arrows to Git -->
+  <path d="M250,190 C340,190 360,118 468,118" fill="none" stroke-width="3.5" class="flow" marker-end="url(#w3-dv)" style="stroke:var(--ink-2)"/>
+  <text x="355" y="96" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--ink-2)">git push</text>
+  <!-- Git repo box -->
+  <rect x="476" y="36" width="340" height="162" rx="20" stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)"/>
+  <rect x="476" y="36" width="340" height="50" rx="18" style="fill:var(--ink)"/>
+  <rect x="476" y="68" width="340" height="18" style="fill:var(--ink)"/>
+  <text x="646" y="69" font-size="20" font-weight="800" text-anchor="middle" style="fill:#fff">GIT REPO (tiny)</text>
+  <g font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="498" y="108" width="132" height="64" rx="10" stroke-width="2" style="fill:var(--mist);stroke:var(--grey)"/>
+    <text x="564" y="146" style="fill:var(--ink)">train.py</text>
+    <rect x="646" y="108" width="148" height="64" rx="10" stroke-width="2.5" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+    <text x="720" y="135" style="fill:var(--ink)">data.dvc</text>
+    <text x="720" y="158" font-size="13" style="fill:var(--ink-2)">md5: a3f9...21</text>
+  </g>
+  <!-- Arrows to Remote storage -->
+  <path d="M250,298 C340,298 360,308 468,308" fill="none" stroke-width="3.5" class="flow" marker-end="url(#w3-dv-t)" style="stroke:var(--teal-d)"/>
+  <text x="355" y="340" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--teal-d)">dvc push</text>
+  <!-- Link pointer to blob -->
+  <line x1="720" y1="176" x2="720" y2="226" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#w3-dv-t)" style="stroke:var(--teal-d)"/>
+  <!-- Remote storage box -->
+  <rect x="476" y="232" width="340" height="162" rx="20" stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <rect x="476" y="232" width="340" height="50" rx="18" style="fill:var(--teal-d)"/>
+  <rect x="476" y="264" width="340" height="18" style="fill:var(--teal-d)"/>
+  <text x="646" y="265" font-size="20" font-weight="800" text-anchor="middle" style="fill:#fff">REMOTE (S3 / RustFS)</text>
+  <g font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="498" y="302" width="136" height="68" rx="10" stroke-width="2" style="fill:var(--paper);stroke:var(--teal-d)"/>
+    <text x="566" y="332" style="fill:var(--ink)">v1 blob</text>
+    <text x="566" y="354" font-size="13" style="fill:var(--muted)">hash: 8c12..</text>
+    <rect x="652" y="302" width="142" height="68" rx="10" stroke-width="2" style="fill:var(--paper);stroke:var(--teal-d)"/>
+    <text x="723" y="332" style="fill:var(--ink)">v2 blob</text>
+    <text x="723" y="354" font-size="13" style="fill:var(--muted)">hash: a3f9..</text>
+  </g>
+</svg>

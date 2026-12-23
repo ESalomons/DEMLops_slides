@@ -1,0 +1,57 @@
+<svg viewBox="0 0 860 440" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w3-mv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal-d)"/></marker></defs>
+  <!-- Orders table -->
+  <text x="20" y="34" font-family="SF Mono,Menlo,monospace" font-size="22" font-weight="800" style="fill:var(--ink)">orders</text>
+  <rect x="20" y="48" width="540" height="184" rx="14" stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)"/>
+  <rect x="20" y="48" width="540" height="46" rx="12" style="fill:var(--ink)"/>
+  <rect x="20" y="74" width="540" height="20" style="fill:var(--ink)"/>
+  <!-- Highlight row 2 (shipped) -->
+  <rect x="22" y="140" width="536" height="46" style="fill:var(--teal-l)"/>
+  <!-- Grid lines -->
+  <g stroke-width="2" style="stroke:var(--mist-2)">
+    <line x1="20" y1="140" x2="560" y2="140"/>
+    <line x1="20" y1="186" x2="560" y2="186"/>
+    <line x1="128" y1="48" x2="128" y2="232"/>
+    <line x1="264" y1="48" x2="264" y2="232"/>
+    <line x1="412" y1="48" x2="412" y2="232"/>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="700" text-anchor="middle" style="fill:#fff">
+    <text x="74" y="78">order_id</text>
+    <text x="196" y="78">status</text>
+    <text x="338" y="78">valid_from</text>
+    <text x="486" y="78">valid_to</text>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="18" font-weight="600" text-anchor="middle" style="fill:var(--ink)">
+    <text x="74" y="124">1</text><text x="196" y="124">pending</text><text x="338" y="124" style="fill:var(--muted)">—</text><text x="486" y="124">2021-10-16</text>
+    <text x="74" y="170" font-weight="800">1</text><text x="196" y="170" font-weight="800">shipped</text><text x="338" y="170" font-weight="800">2021-10-16</text><text x="486" y="170" font-weight="800">2021-10-18</text>
+    <text x="74" y="216">1</text><text x="196" y="216">delivered</text><text x="338" y="216">2021-10-18</text><text x="486" y="216" style="fill:var(--muted)">—</text>
+  </g>
+  <!-- Query arrow -->
+  <path d="M576,140 C664,140 676,192 676,244" fill="none" stroke-width="3.5" stroke-dasharray="9 6" marker-end="url(#w3-mv)" style="stroke:var(--teal-d)"/>
+  <!-- SQL Box -->
+  <rect x="506" y="256" width="340" height="92" rx="14" style="fill:var(--ink)"/>
+  <g font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="600" style="fill:#E6F0EF">
+    <text x="524" y="288"><tspan style="fill:var(--teal-x)">SELECT *</tspan> FROM orders</text>
+    <text x="524" y="312"><tspan style="fill:var(--teal-x)">WHERE</tspan> valid_from &lt;= '2021-10-17'</text>
+    <text x="524" y="336">  <tspan style="fill:var(--teal-x)">AND</tspan> valid_to   &gt;= '2021-10-17'</text>
+  </g>
+  <!-- Arrow to result -->
+  <path d="M640,356 C640,390 564,390 482,390" fill="none" stroke-width="3.5" stroke-dasharray="9 6" marker-end="url(#w3-mv)" style="stroke:var(--teal-d)"/>
+  <!-- Result table -->
+  <text x="20" y="318" font-family="SF Mono,Menlo,monospace" font-size="20" font-weight="800" style="fill:var(--teal-d)">result</text>
+  <rect x="20" y="332" width="454" height="86" rx="12" stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <rect x="20" y="332" width="454" height="38" rx="10" style="fill:var(--teal-d)"/>
+  <rect x="20" y="354" width="454" height="16" style="fill:var(--teal-d)"/>
+  <g font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="700" text-anchor="middle" style="fill:#fff">
+    <text x="66" y="357">order_id</text>
+    <text x="170" y="357">status</text>
+    <text x="288" y="357">valid_from</text>
+    <text x="412" y="357">valid_to</text>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="17" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="66" y="400">1</text>
+    <text x="170" y="400">shipped</text>
+    <text x="288" y="400">2021-10-16</text>
+    <text x="412" y="400">2021-10-18</text>
+  </g>
+</svg>

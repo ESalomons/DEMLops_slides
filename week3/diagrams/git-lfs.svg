@@ -1,0 +1,69 @@
+<svg viewBox="0 0 820 440" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs>
+    <marker id="w3-gl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker>
+    <marker id="w3-gl-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal-d)"/></marker>
+  </defs>
+  <!-- Left lane: Remote / Local labels -->
+  <g>
+    <rect x="20" y="42" width="144" height="92" rx="18" stroke-width="3" style="fill:var(--mist);stroke:var(--ink-2)"/>
+    <text x="92" y="84" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">REMOTE</text>
+    <text x="92" y="112" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--muted)">Git repo</text>
+  </g>
+  <line x1="92" y1="136" x2="92" y2="286" stroke-width="3" stroke-dasharray="6 6" style="stroke:var(--grey)"/>
+  <g>
+    <rect x="20" y="288" width="144" height="92" rx="18" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+    <text x="92" y="330" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--teal-d)">LOCAL</text>
+    <text x="92" y="358" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--muted)">Your machine</text>
+  </g>
+  <!-- Remote commits -->
+  <line x1="164" y1="88" x2="510" y2="88" stroke-width="3" style="stroke:var(--grey)"/>
+  <g stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)">
+    <rect x="206" y="54" width="76" height="68" rx="12"/>
+    <rect x="326" y="54" width="76" height="68" rx="12"/>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink-2)">
+    <text x="244" y="96">&lt;/&gt;</text>
+    <text x="364" y="96">&lt;/&gt;</text>
+  </g>
+  <!-- Pointer file on remote -->
+  <rect x="446" y="54" width="84" height="68" rx="12" stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <text x="488" y="86" font-family="SF Mono,Menlo,monospace" font-size="14" font-weight="800" text-anchor="middle" style="fill:var(--teal-d)">pointer</text>
+  <text x="488" y="106" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">sha256</text>
+  <!-- Local commits -->
+  <line x1="164" y1="334" x2="446" y2="334" stroke-width="3" style="stroke:var(--grey)"/>
+  <g stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)">
+    <rect x="206" y="300" width="76" height="68" rx="12"/>
+    <rect x="326" y="300" width="76" height="68" rx="12"/>
+  </g>
+  <g font-family="SF Mono,Menlo,monospace" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink-2)">
+    <text x="244" y="342">&lt;/&gt;</text>
+    <text x="364" y="342">&lt;/&gt;</text>
+  </g>
+  <g font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--muted)">
+    <text x="244" y="396">code</text>
+    <text x="364" y="396">code</text>
+  </g>
+  <!-- Large local file -->
+  <rect x="446" y="292" width="84" height="84" rx="14" stroke-width="3" style="fill:var(--coral-l);stroke:var(--coral)"/>
+  <text x="488" y="330" font-size="16" font-weight="800" text-anchor="middle" style="fill:var(--coral)">BIG</text>
+  <text x="488" y="352" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">data.bin</text>
+  <text x="488" y="398" font-family="SF Mono,Menlo,monospace" font-size="16" font-weight="700" text-anchor="middle" style="fill:var(--coral)">10 GB</text>
+  <!-- Upload arrows -->
+  <g stroke-width="3" stroke-dasharray="6 6" fill="none">
+    <line x1="244" y1="296" x2="244" y2="128" marker-end="url(#w3-gl)" style="stroke:var(--grey)"/>
+    <line x1="364" y1="296" x2="364" y2="128" marker-end="url(#w3-gl)" style="stroke:var(--grey)"/>
+    <line x1="488" y1="288" x2="488" y2="128" marker-end="url(#w3-gl-t)" style="stroke:var(--teal-d)"/>
+    <path d="M530,320 C600,320 680,290 680,192" marker-end="url(#w3-gl-t)" style="stroke:var(--teal-d)"/>
+    <line x1="534" y1="88" x2="604" y2="88" marker-end="url(#w3-gl-t)" style="stroke:var(--teal-d)"/>
+  </g>
+  <!-- Large File Storage server -->
+  <rect x="610" y="28" width="188" height="160" rx="22" stroke-width="3" stroke-dasharray="9 6" style="fill:var(--coral-l);stroke:var(--coral)"/>
+  <text x="704" y="64" font-size="19" font-weight="800" text-anchor="middle" style="fill:var(--coral)">LFS STORE</text>
+  <!-- Cylinder -->
+  <g stroke-width="3" style="fill:var(--paper);stroke:var(--coral)">
+    <ellipse cx="704" cy="96" rx="40" ry="12"/>
+    <path d="M664,96 V142 C664,150 744,150 744,142 V96"/>
+    <path d="M664,119 C664,127 744,127 744,119" fill="none"/>
+  </g>
+  <text x="704" y="172" font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">data.bin (10 GB)</text>
+</svg>

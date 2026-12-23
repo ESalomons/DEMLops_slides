@@ -1,0 +1,42 @@
+<svg viewBox="0 0 460 560" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <defs><marker id="w3-wh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-2)"/></marker></defs>
+  <rect x="14" y="14" width="432" height="532" rx="22" stroke-width="3" style="fill:var(--paper);stroke:var(--ink-2)"/>
+  <rect x="14" y="14" width="432" height="58" rx="20" style="fill:var(--ink)"/>
+  <rect x="14" y="48" width="432" height="24" style="fill:var(--ink)"/>
+  <text x="230" y="51" font-size="22" font-weight="800" text-anchor="middle" letter-spacing="1" style="fill:#fff">LATE 1980s · WAREHOUSE</text>
+  <!-- BI & Reports -->
+  <g stroke-width="3" style="fill:var(--mist);stroke:var(--teal-d)">
+    <rect x="54" y="102" width="150" height="62" rx="14"/>
+    <rect x="256" y="102" width="150" height="62" rx="14"/>
+  </g>
+  <g font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">
+    <text x="129" y="141">BI</text>
+    <text x="331" y="141">Reports</text>
+  </g>
+  <!-- arrows from Data marts up -->
+  <path d="M180,224 L129,170" stroke-width="3" marker-end="url(#w3-wh)" style="stroke:var(--ink-2)"/>
+  <path d="M280,224 L331,170" stroke-width="3" marker-end="url(#w3-wh)" style="stroke:var(--ink-2)"/>
+  <!-- Data marts -->
+  <g stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)">
+    <rect x="64" y="224" width="332" height="72" rx="14"/>
+  </g>
+  <text x="230" y="256" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Data Marts</text>
+  <text x="230" y="282" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">Structured SQL tables (ACID)</text>
+  <!-- arrow from ETL up -->
+  <path d="M230,348 V302" stroke-width="3" marker-end="url(#w3-wh)" style="stroke:var(--ink-2)"/>
+  <!-- ETL -->
+  <rect x="130" y="348" width="200" height="58" rx="14" stroke-width="3" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <text x="230" y="385" font-size="24" font-weight="800" text-anchor="middle" style="fill:var(--ink)">ETL</text>
+  <!-- arrows from sources up -->
+  <path d="M129,446 L175,408" stroke-width="3" marker-end="url(#w3-wh)" style="stroke:var(--ink-2)"/>
+  <path d="M331,446 L285,408" stroke-width="3" marker-end="url(#w3-wh)" style="stroke:var(--ink-2)"/>
+  <!-- Sources -->
+  <g stroke-width="3" style="fill:var(--paper);stroke:var(--grey)">
+    <rect x="44" y="448" width="170" height="66" rx="14"/>
+    <rect x="246" y="448" width="170" height="66" rx="14"/>
+  </g>
+  <g font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">
+    <text x="129" y="478">External</text><text x="129" y="500">data</text>
+    <text x="331" y="478">Operational</text><text x="331" y="500">databases</text>
+  </g>
+</svg>

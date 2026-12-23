@@ -1,0 +1,57 @@
+<svg viewBox="0 0 1320 430" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <!-- Structured card -->
+  <g>
+    <rect x="20" y="20" width="400" height="390" rx="22" stroke-width="3" style="fill:var(--paper);stroke:var(--teal)"/>
+    <circle cx="220" cy="96" r="46" style="fill:var(--teal-l)"/>
+    <!-- table icon -->
+    <g stroke-width="3" fill="none" style="stroke:var(--teal-d)">
+      <rect x="190" y="68" width="60" height="56" rx="6"/>
+      <line x1="190" y1="87" x2="250" y2="87"/>
+      <line x1="190" y1="106" x2="250" y2="106"/>
+      <line x1="216" y1="87" x2="216" y2="124"/>
+    </g>
+    <text x="220" y="182" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Structured</text>
+    <text x="220" y="218" font-size="20" text-anchor="middle" style="fill:var(--muted)">Fixed rows &amp; columns</text>
+    <line x1="60" y1="244" x2="380" y2="244" stroke-width="2" style="stroke:var(--mist-2)"/>
+    <g font-family="SF Mono,Menlo,monospace" font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">
+      <rect x="56" y="264" width="328" height="38" rx="10" style="fill:var(--mist)"/><text x="220" y="290">MySQL / Postgres tables</text>
+      <rect x="56" y="312" width="328" height="38" rx="10" style="fill:var(--mist)"/><text x="220" y="338">CSV &amp; flat files</text>
+      <rect x="56" y="360" width="328" height="38" rx="10" style="fill:var(--mist)"/><text x="220" y="386">IDs, ratings, spreadsheets</text>
+    </g>
+  </g>
+  <!-- Semi-structured card -->
+  <g>
+    <rect x="460" y="20" width="400" height="390" rx="22" stroke-width="3" style="fill:var(--paper);stroke:var(--amber)"/>
+    <circle cx="660" cy="96" r="46" style="fill:var(--amber-l)"/>
+    <!-- braces icon -->
+    <text x="660" y="112" font-family="SF Mono,Menlo,monospace" font-size="52" font-weight="800" text-anchor="middle" style="fill:var(--amber)">{ }</text>
+    <text x="660" y="182" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Semi-structured</text>
+    <text x="660" y="218" font-size="20" text-anchor="middle" style="fill:var(--muted)">Keys &amp; tags, flexible schema</text>
+    <line x1="500" y1="244" x2="820" y2="244" stroke-width="2" style="stroke:var(--mist-2)"/>
+    <g font-family="SF Mono,Menlo,monospace" font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">
+      <rect x="496" y="264" width="328" height="38" rx="10" style="fill:var(--amber-l)"/><text x="660" y="290">JSON from REST APIs</text>
+      <rect x="496" y="312" width="328" height="38" rx="10" style="fill:var(--amber-l)"/><text x="660" y="338">Application log files</text>
+      <rect x="496" y="360" width="328" height="38" rx="10" style="fill:var(--amber-l)"/><text x="660" y="386">HTML, XML, Kafka events</text>
+    </g>
+  </g>
+  <!-- Unstructured card -->
+  <g>
+    <rect x="900" y="20" width="400" height="390" rx="22" stroke-width="3" style="fill:var(--paper);stroke:var(--coral)"/>
+    <circle cx="1100" cy="96" r="46" style="fill:var(--coral-l)"/>
+    <!-- scattered shapes icon -->
+    <g style="fill:var(--coral)">
+      <rect x="1074" y="72" width="22" height="22" rx="5" opacity=".9"/>
+      <circle cx="1118" cy="86" r="12" opacity=".65"/>
+      <rect x="1084" y="102" width="36" height="16" rx="5" opacity=".8"/>
+      <circle cx="1076" cy="112" r="7" opacity=".5"/>
+    </g>
+    <text x="1100" y="182" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--ink)">Unstructured</text>
+    <text x="1100" y="218" font-size="20" text-anchor="middle" style="fill:var(--muted)">No predefined data model</text>
+    <line x1="940" y1="244" x2="1260" y2="244" stroke-width="2" style="stroke:var(--mist-2)"/>
+    <g font-family="SF Mono,Menlo,monospace" font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">
+      <rect x="936" y="264" width="328" height="38" rx="10" style="fill:var(--coral-l)"/><text x="1100" y="290">Free text (NLP, emails)</text>
+      <rect x="936" y="312" width="328" height="38" rx="10" style="fill:var(--coral-l)"/><text x="1100" y="338">Images &amp; video (CV)</text>
+      <rect x="936" y="360" width="328" height="38" rx="10" style="fill:var(--coral-l)"/><text x="1100" y="386">Audio, speech, raw docs</text>
+    </g>
+  </g>
+</svg>
