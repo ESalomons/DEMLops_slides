@@ -322,6 +322,7 @@ Notes:
 ---
 ## Initializing a SparkSession
 
+:::row
 ```python
 from pyspark.sql import SparkSession, Row
 from pyspark.sql.types import StructType, StructField, StringType, IntegerType
@@ -331,7 +332,35 @@ spark = (SparkSession.builder
     .remote("sc://localhost:15002")
     .appName("SimpleApp")
     .getOrCreate())
+
+spark.conf.getAll()
 ```
+:::
+
+:::row mt-s 
+```text
+{'spark.sql.warehouse.dir': 'file:/opt/spark/work-dir/spark-warehouse',
+ 'spark.driver.port': '45353',
+ 'spark.app.name': 'SimpleApp',
+ 'spark.hadoop.fs.s3a.vectored.read.max.merged.size': '2M',
+ 'spark.submit.pyFiles': '',
+ 'spark.app.submitTime': '1798472576252',
+ 'spark.sql.artifact.isolation.alwaysApplyClassloader': 'true',
+ 'spark.driver.extraJavaOptions': '-Djava.net.preferIPv6Addresses=false -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Djdk.reflect.useDirectMethodHandle=false -Dio.netty.tryReflectionSetAccessible=true -Dio.netty.allocator.type=pooled -Dio.netty.handler.ssl.defaultEndpointVerificationAlgorithm=NONE --enable-native-access=ALL-UNNAMED',
+ 'spark.submit.deployMode': 'client',
+ 'spark.master': 'spark://spark-master:7077',
+ 'spark.app.id': 'app-20261228154257-0000',
+ 'spark.executor.extraJavaOptions': '-Djava.net.preferIPv6Addresses=false -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Djdk.reflect.useDirectMethodHandle=false -Dio.netty.tryReflectionSetAccessible=true -Dio.netty.allocator.type=pooled -Dio.netty.handler.ssl.defaultEndpointVerificationAlgorithm=NONE --enable-native-access=ALL-UNNAMED',
+ 'spark.driver.host': '6e7adbf3ae04',
+ 'spark.hadoop.fs.s3a.vectored.read.min.seek.size': '128K',
+ 'spark.jars': '',
+ 'spark.sql.artifact.isolation.enabled': 'true',
+ 'spark.app.startTime': '1798472577010',
+ 'spark.executor.id': 'driver'}
+
+```
+:::
+
 
 Notes:
 [Draft] `remote("sc://localhost:15002")` connects via Spark Connect to the cluster in Docker. You can inspect active settings with `spark.conf.getAll`.
@@ -339,38 +368,142 @@ Notes:
 ---
 ---
 ## Creating a Spark DataFrame
-
 ::: cards 2 tight mt-s
 - kicker: 1 · Without schema
+::: row mt-s
   ```python
   people = [(1, 'tristan', 34, 'enschede'),
             (2, 'ruud', 35, 'enschede')]
   df = spark.createDataFrame(people)
+
+  df.show()
   ```
-  Columns become `_1`, `_2`, `_3`, `_4` (`long` / `string`). {.small}
-- kicker: 2 · With Row names
-  ```python
-  df = spark.createDataFrame([
-      Row(id=1, name='tristan', age=34, city='enschede'),
-      Row(id=2, name='ruud', age=35, city='enschede')])
-  ```
-  Nice names, types still inferred (`long` / `string`). {.small}
 :::
-
-::: box card flat mt-s
-3 · With explicit schema {.kicker}
-
-```python
-schema = StructType([StructField('id', IntegerType(), False), StructField('name', StringType(), False),
-                     StructField('age', IntegerType(), True), StructField('city', StringType(), True)])
-df = spark.createDataFrame(people, schema)
+::: row mt-s
+```text
++---+-------+---+--------+
+| _1|     _2| _3|      _4|
++---+-------+---+--------+
+|  1|tristan| 34|enschede|
+|  2|   ruud| 35|enschede|
+|  3|    jan| 65| hengelo|
++---+-------+---+--------+
 ```
-
-Exact column names, types and nullability. {.small}
 :::
+
+- kicker: inferred schema:
+::: row mt-s
+  ```python
+df.printSchema()
+  ```
+:::
+::: row mt-s
+```text
+root
+ |-- _1: long (nullable = true)
+ |-- _2: string (nullable = true)
+ |-- _3: long (nullable = true)
+ |-- _4: string (nullable = true)
+```
+:::
+
+:::
+
+---
+---
+## Creating a Spark DataFrame
+::: cards 2 tight mt-s
+- kicker: 2  With Row names
+::: row mt-s
+  ```python
+df = spark.createDataFrame(
+  [Row(id=1, name='tristan', age=34, city='enschede'), 
+Row(id=2, name='ruud', age=35, city='enschede'), 
+Row(id=3, name='jan', age=65, city='hengelo')])
+
+df.show()
+  ```
+:::
+::: row mt-s
+```text
++---+-------+---+--------+
+| id|   name|age|    city|
++---+-------+---+--------+
+|  1|tristan| 34|enschede|
+|  2|   ruud| 35|enschede|
+|  3|    jan| 65| hengelo|
++---+-------+---+--------+
+```
+:::
+
+- kicker: inferred schema:
+::: row mt-s
+  ```python
+df.printSchema()
+  ```
+:::
+::: row mt-s
+```text
+root
+ |-- id: long (nullable = true)
+ |-- name: string (nullable = true)
+ |-- age: long (nullable = true)
+ |-- city: string (nullable = true)
+```
+:::
+
+:::
+---
+---
+## Creating a Spark DataFrame
+::: cards 2 tight mt-s
+- kicker: 3  With explicit schema
+::: row mt-s
+  ```python
+people = [(1, 'tristan',34,'enschede'), (2,'ruud',35, 'enschede'), 
+   (3, 'jan', 65, 'hengelo')]
+people_schema = StructType([
+    StructField('id', IntegerType(), False), 
+    StructField('name',StringType(),False),
+    StructField('age',IntegerType(),True),
+    StructField('city',StringType(),True)])
+df = spark.createDataFrame(people, people_schema)
+df.show()
+  ```
+:::
+::: row mt-s
+```text
++---+-------+---+--------+
+| id|   name|age|    city|
++---+-------+---+--------+
+|  1|tristan| 34|enschede|
+|  2|   ruud| 35|enschede|
+|  3|    jan| 65| hengelo|
++---+-------+---+--------+
+```
+:::
+
+- kicker: schema:
+::: row mt-s
+  ```python
+df.printSchema()
+  ```
+:::
+::: row mt-s
+```text
+root
+ |-- id: integer (nullable = false)
+ |-- name: string (nullable = false)
+ |-- age: integer (nullable = true)
+ |-- city: string (nullable = true)
+```
+:::
+
+:::
+
 
 Notes:
-[Draft] In production pipelines, prefer explicit schemas (`StructType`) so type mismatches fail loudly.
+In production pipelines, prefer explicit schemas (`StructType`) so type mismatches fail loudly.
 
 ---
 ---
