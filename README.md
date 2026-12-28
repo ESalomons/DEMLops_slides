@@ -9,7 +9,7 @@ presentations that work offline.
 | 2 | Data ingestion with Kafka | [week2/slides.md](week2/slides.md) |
 | 3 | RustFS & DVC | [week3/slides.md](week3/slides.md) |
 | 4 | Spark | [week4/slides.md](week4/slides.md) |
-| 5 | MLflow | PowerPoint only (`DEM-week5-MLFlow.pptx`) |
+| 5 | MLflow | [week5/slides.md](week5/slides.md) |
 
 The `.pptx` files are ignored by git (see `.gitignore`), so they are only on the computer they were made on.
 

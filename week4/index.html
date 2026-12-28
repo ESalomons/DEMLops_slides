@@ -592,13 +592,14 @@ body.overview #progress,body.overview #notes{display:none}
 <section class="slide" data-section="p1" data-notes="[Draft] Hadoop paired distributed storage (HDFS) with distributed batch computation (MapReduce). Spark later replaced MapReduce for most workloads with faster in-memory execution.">
 <h2>Processing big data with Hadoop</h2>
 <p class="lead"><strong>Hadoop</strong> is an open-source framework for writing and running distributed applications on clusters of <strong>commodity hardware</strong>.</p>
-<div class="row stagger mt-m"><div class="col f3 "><ul>
+<div class="row stagger middle mt-m"><div class="col f3 "><ul>
 <li><strong>History:</strong> Google (2004) → Apache &amp; Yahoo (2009)</li>
 <li>Created by <strong>Doug Cutting</strong>, named after his son's yellow elephant toy</li>
-</ul></div>
-<div class="col f2 "><div class="cards cols-2 stagger tight"><div class="card"><div class="card-body"><div class="kicker">Storage</div><h3>HDFS</h3>
+</ul>
+<div class="cards cols-2 stagger tight mt-m"><div class="card"><div class="card-body"><div class="kicker">Storage</div><h3>HDFS</h3>
 <p>Distributed file system</p></div></div><div class="card"><div class="card-body"><div class="kicker">Computation</div><h3>MapReduce</h3>
-<p>Execution engine</p></div></div></div></div></div>
+<p>Execution engine</p></div></div></div></div>
+<div class="col f2 "><p><img src="assets/hadoop-elephant.jpg" alt="Hadoop yellow elephant" style="max-height:360px;max-width:100%;width:auto;display:block;margin:0 auto"></p></div></div>
 </section>
 <!-- ===== 8 ===== -->
 <section class="slide" data-section="p1" data-notes="[Draft] The Namenode keeps metadata (which blocks belong to which file and where they live). Datanodes store the actual replicated 64 MB blocks.">
@@ -758,48 +759,19 @@ Task: a unit of work sent to one executor.">
 <li>Transformations on DataFrames are <strong>lazy</strong>!</li>
 </ul></div>
 <div class="col f2 card flat"><p class="kicker">Example DataFrame</p>
-<table>
-<thead>
-<tr>
-<th>id</th>
-<th>name</th>
-<th>age</th>
-<th>city</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>tristan</td>
-<td>34</td>
-<td>enschede</td>
-</tr>
-<tr>
-<td>2</td>
-<td>ruud</td>
-<td>35</td>
-<td>enschede</td>
-</tr>
-<tr>
-<td>3</td>
-<td>jan</td>
-<td>65</td>
-<td>hengelo</td>
-</tr>
-<tr>
-<td>4</td>
-<td>gerralt</td>
-<td>27</td>
-<td>nijverdal</td>
-</tr>
-<tr>
-<td>5</td>
-<td>leo</td>
-<td>60</td>
-<td>oldenzaal</td>
-</tr>
-</tbody>
-</table></div></div>
+<pre class="code">+---+-------+---+---------+
+| id|   name|age|     city|
++---+-------+---+---------+
+|  1|tristan| 34| enschede|
+|  2|   ruud| 35| enschede|
+|  3|    jan| 65|  hengelo|
+|  4|gerralt| 27|nijverdal|
+|  5|    leo| 60|oldenzaal|
+|  6|   theo| 62|    vasse|
+|  7| willem| 59| enschede|
+|  8|anthony| 51|   gronau|
+|  9|  evert| 32| enschede|
++---+-------+---+---------+</pre></div></div>
 </section>
 <!-- ===== 14 ===== -->
 <section class="slide" data-section="p2" data-notes="[Draft] Specifying a schema avoids an extra pass over the data to infer types and prevents silent parsing surprises.">

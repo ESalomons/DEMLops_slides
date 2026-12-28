@@ -1,0 +1,33 @@
+<svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <!-- Header label: Predicted -->
+  <text x="516" y="38" font-size="22" font-weight="800" text-anchor="middle" letter-spacing="2" style="fill:var(--ink)">PREDICTED CLASS</text>
+  <g font-size="20" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">
+    <text x="382" y="76">Positive (+)</text>
+    <text x="650" y="76">Negative (−)</text>
+  </g>
+  <!-- Side label: Actual -->
+  <text x="52" y="236" font-size="22" font-weight="800" text-anchor="middle" letter-spacing="2" transform="rotate(-90 52 236)" style="fill:var(--ink)">ACTUAL CLASS</text>
+  <g font-size="20" font-weight="700" text-anchor="end" style="fill:var(--ink-2)">
+    <text x="234" y="166">Positive (+)</text>
+    <text x="234" y="302">Negative (−)</text>
+  </g>
+  <!-- 2x2 cells -->
+  <!-- TP (a) -->
+  <rect x="252" y="96" width="260" height="128" rx="18" stroke-width="3" style="fill:var(--green-l);stroke:var(--green)"/>
+  <text x="382" y="148" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--ink)">TP <tspan font-weight="600" style="fill:var(--muted)">(a)</tspan></text>
+  <text x="382" y="182" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--green)">True Positive</text>
+  <!-- FN (b) -->
+  <rect x="520" y="96" width="260" height="128" rx="18" stroke-width="3" style="fill:var(--amber-l);stroke:var(--amber)"/>
+  <text x="650" y="144" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--ink)">FN <tspan font-weight="600" style="fill:var(--muted)">(b)</tspan></text>
+  <text x="650" y="176" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">False Negative</text>
+  <text x="650" y="202" font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--amber)">Type II error</text>
+  <!-- FP (c) -->
+  <rect x="252" y="232" width="260" height="128" rx="18" stroke-width="3" style="fill:var(--coral-l);stroke:var(--coral)"/>
+  <text x="382" y="280" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--ink)">FP <tspan font-weight="600" style="fill:var(--muted)">(c)</tspan></text>
+  <text x="382" y="312" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--ink-2)">False Positive</text>
+  <text x="382" y="338" font-family="SF Mono,Menlo,monospace" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--coral)">Type I error</text>
+  <!-- TN (d) -->
+  <rect x="520" y="232" width="260" height="128" rx="18" stroke-width="3" style="fill:var(--teal-l);stroke:var(--teal-d)"/>
+  <text x="650" y="284" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--ink)">TN <tspan font-weight="600" style="fill:var(--muted)">(d)</tspan></text>
+  <text x="650" y="318" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--teal-d)">True Negative</text>
+</svg>

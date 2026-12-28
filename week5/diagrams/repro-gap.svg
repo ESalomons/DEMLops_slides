@@ -1,0 +1,25 @@
+<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" class="diagram">
+  <!-- Main framed artifact card -->
+  <rect x="20" y="20" width="600" height="340" rx="22" stroke-width="3" style="fill:var(--paper);stroke:var(--coral)"/>
+  <rect x="20" y="20" width="600" height="64" rx="20" style="fill:var(--coral)"/>
+  <rect x="20" y="60" width="600" height="24" style="fill:var(--coral)"/>
+  <text x="50" y="61" font-family="SF Mono,Menlo,monospace" font-size="22" font-weight="800" style="fill:#fff">best_model_v3_FINAL.pkl</text>
+  <!-- Missing metadata rows -->
+  <g font-family="SF Mono,Menlo,monospace" font-size="20">
+    <text x="52" y="132" font-weight="700" style="fill:var(--ink-2)">Hyperparameters</text>
+    <rect x="310" y="104" width="276" height="40" rx="10" stroke-width="2" stroke-dasharray="6 5" style="fill:var(--coral-l);stroke:var(--coral)"/>
+    <text x="448" y="131" font-weight="800" text-anchor="middle" style="fill:var(--coral)">?  unknown</text>
+
+    <text x="52" y="192" font-weight="700" style="fill:var(--ink-2)">Dataset version</text>
+    <rect x="310" y="164" width="276" height="40" rx="10" stroke-width="2" stroke-dasharray="6 5" style="fill:var(--coral-l);stroke:var(--coral)"/>
+    <text x="448" y="191" font-weight="800" text-anchor="middle" style="fill:var(--coral)">?  data_final.csv</text>
+
+    <text x="52" y="252" font-weight="700" style="fill:var(--ink-2)">Git commit</text>
+    <rect x="310" y="224" width="276" height="40" rx="10" stroke-width="2" stroke-dasharray="6 5" style="fill:var(--coral-l);stroke:var(--coral)"/>
+    <text x="448" y="251" font-weight="800" text-anchor="middle" style="fill:var(--coral)">?  not recorded</text>
+
+    <text x="52" y="312" font-weight="700" style="fill:var(--ink-2)">Validation metrics</text>
+    <rect x="310" y="284" width="276" height="40" rx="10" stroke-width="2" stroke-dasharray="6 5" style="fill:var(--amber-l);stroke:var(--amber)"/>
+    <text x="448" y="311" font-weight="800" text-anchor="middle" style="fill:var(--ink)">"looked great!"</text>
+  </g>
+</svg>

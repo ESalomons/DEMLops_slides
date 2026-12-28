@@ -116,13 +116,12 @@ Notes:
 
 **Hadoop** is an open-source framework for writing and running distributed applications on clusters of **commodity hardware**. {.lead}
 
-::: row mt-m
+::: row middle mt-m
 ::: col 3
 - **History:** Google (2004) → Apache & Yahoo (2009)
 - Created by **Doug Cutting**, named after his son's yellow elephant toy
-:::
-::: col 2
-::: cards 2 tight
+
+::: cards 2 tight mt-m
 - kicker: Storage
   ### HDFS
   Distributed file system
@@ -130,6 +129,9 @@ Notes:
   ### MapReduce
   Execution engine
 :::
+:::
+::: col 2
+<img src="assets/hadoop-elephant.jpg" alt="Hadoop yellow elephant" style="max-height:360px;max-width:100%;width:auto;display:block;margin:0 auto">
 :::
 :::
 
@@ -238,13 +240,21 @@ Notes:
 ::: col 2 card flat
 Example DataFrame {.kicker}
 
-| id | name | age | city |
-|---|---|---|---|
-| 1 | tristan | 34 | enschede |
-| 2 | ruud | 35 | enschede |
-| 3 | jan | 65 | hengelo |
-| 4 | gerralt | 27 | nijverdal |
-| 5 | leo | 60 | oldenzaal |
+```text
++---+-------+---+---------+
+| id|   name|age|     city|
++---+-------+---+---------+
+|  1|tristan| 34| enschede|
+|  2|   ruud| 35| enschede|
+|  3|    jan| 65|  hengelo|
+|  4|gerralt| 27|nijverdal|
+|  5|    leo| 60|oldenzaal|
+|  6|   theo| 62|    vasse|
+|  7| willem| 59| enschede|
+|  8|anthony| 51|   gronau|
+|  9|  evert| 32| enschede|
++---+-------+---+---------+
+```
 :::
 :::
 
