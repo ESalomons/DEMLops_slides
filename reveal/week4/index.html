@@ -148,14 +148,14 @@ svg text{font-family:var(--sans)}
 .ann-list .frag .num{width:38px;height:38px;font-size:18px;background:var(--coral)}
 
 /* code */
-.code{background:var(--ink);color:#E6F0EF;border-radius:20px;padding:22px 28px;font:20px/1.55 var(--mono);white-space:pre;box-shadow:0 24px 60px -24px rgba(15,31,36,.6)}
+.code{background:#F6F9F9;color:var(--ink);border:1.5px solid var(--mist-2);border-radius:20px;padding:22px 28px;font:20px/1.55 var(--mono);white-space:pre;box-shadow:0 8px 24px -16px rgba(15,31,36,.18)}
 .code .blk{display:block}
-.code .kw,.code .k,.code .kn,.code .kc,.code .kd,.code .ow{color:#FF8E9A}
-.code .dec,.code .nd{color:#F2C14E}
-.code .fn,.code .nf,.code .fm{color:#5FD3CD}
-.code .str,.code .s,.code .s1,.code .s2,.code .sa,.code .sd{color:#A8E08F}
-.code .cm,.code .c,.code .c1{color:#6F8D8A;font-style:italic}
-.code .num{all:unset;color:#F2A33A}.code .mi,.code .mf,.code .m{color:#F2A33A}
+.code .kw,.code .k,.code .kn,.code .kc,.code .kd,.code .ow{color:#B83242}
+.code .dec,.code .nd{color:#9C6200}
+.code .fn,.code .nf,.code .fm{color:var(--teal-d)}
+.code .str,.code .s,.code .s1,.code .s2,.code .sa,.code .sd{color:#217341}
+.code .cm,.code .c,.code .c1{color:#6B7D82;font-style:italic}
+.code .num{all:unset;color:#B5620A}.code .mi,.code .mf,.code .m{color:#B5620A}
 
 /* lit state (fragments can light up targets with data-hl) */
 .lit-target{transition:all .3s}
@@ -881,7 +881,8 @@ Task: a unit of work sent to one executor.">
 <section class="slide" data-section="p2">
 <h2>Creating a Spark DataFrame</h2>
 <div class="cards cols-2 stagger tight mt-s"><div class="card"><div class="card-body"><div class="kicker">1 · Without schema</div><div class="row stagger mt-s"><pre class="code"><span class="n">people</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'tristan'</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="s1">'enschede'</span><span class="p">),</span>
-          <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'ruud'</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="s1">'enschede'</span><span class="p">)]</span>
+          <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'ruud'</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="s1">'enschede'</span><span class="p">),</span>
+          <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s1">'jan'</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="s1">'hengelo'</span><span class="p">)]</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span><span class="n">people</span><span class="p">)</span>
 
 <span class="n">df</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
@@ -946,21 +947,96 @@ Task: a unit of work sent to one executor.">
  |-- city: string (nullable = true)</pre></div></div></div></div>
 </section>
 <!-- ===== 21 ===== -->
-<section class="slide" data-section="p2" data-notes="(Original notes) Once you have a DataFrame, register it as a temporary view (`peopleDF.createOrReplaceTempView(&quot;people&quot;)`) and query it with SQL (`spark.sql(&quot;SELECT * FROM people WHERE age &gt; 60&quot;)`).">
+<section class="slide" data-section="p2">
 <h2>Querying: DataFrame API vs Spark SQL</h2>
-<div class="row stagger "><div class="col "><p class="kicker">DataFrame API</p>
-<pre class="code"><span class="n">detailDf</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="s1">'name'</span><span class="p">,</span> <span class="s1">'city'</span><span class="p">])</span>
+<div class="cards cols-3 stagger tight mt-s"><div class="card"><div class="card-body"><div class="kicker">DataFrame</div><pre class="code">+---+-------+---+---------+
+| id|   name|age|     city|
++---+-------+---+---------+
+|  1|tristan| 34| enschede|
+|  2|   ruud| 35| enschede|
+|  3|    jan| 65|  hengelo|
+|  4|gerralt| 27|nijverdal|
+|  5|    leo| 60|oldenzaal|
+|  6|   theo| 62|    vasse|
+|  7| willem| 59| enschede|
+|  8|anthony| 51|   gronau|
+|  9|  evert| 32| enschede|
++---+-------+---+---------+</pre></div></div><div class="card"><div class="card-body"><div class="kicker">Spark Dataframe API</div><div class="row stagger "><pre class="code"><span class="n">detailDf</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+<span class="p">[</span><span class="s1">'name'</span><span class="p">,</span><span class="s1">'city'</span><span class="p">])</span>
 <span class="n">detailDf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
-<div class="col "><p class="kicker">Spark SQL</p>
-<pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s1">'lecturers'</span><span class="p">)</span>
-<span class="n">detailDf</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"""</span>
-<span class="s2">    SELECT name, age</span>
-<span class="s2">    FROM lecturers</span>
-<span class="s2">"""</span><span class="p">)</span>
-<span class="n">detailDf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div></div>
-<p class="lead mt-m">Both compile to the <strong>same optimised plan</strong> via Catalyst.</p>
+<div class="row stagger mt-s"><pre class="code">+-------+---------+
+|   name|     city|
++-------+---------+
+|tristan| enschede|
+|   ruud| enschede|
+|    jan|  hengelo|
+|gerralt|nijverdal|
+|    leo|oldenzaal|
+|   theo|    vasse|
+| willem| enschede|
+|anthony|   gronau|
+|  evert| enschede|
++-------+---------+</pre></div></div></div><div class="card"><div class="card-body"><div class="kicker">Spark SQL</div><div class="row stagger "><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s1">'lecturers'</span><span class="p">)</span>
+<span class="n">detailDf</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"""SELECT name, age</span>
+<span class="s2">  FROM lecturers"""</span><span class="p">)</span>
+<span class="n">detailDf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
+<div class="row stagger mt-s"><pre class="code">+-------+---+
+|   name|age|
++-------+---+
+|tristan| 34|
+|   ruud| 35|
+|    jan| 65|
+|gerralt| 27|
+|    leo| 60|
+|   theo| 62|
+| willem| 59|
+|anthony| 51|
+|  evert| 32|
++-------+---+</pre></div></div></div></div>
 </section>
 <!-- ===== 22 ===== -->
+<section class="slide" data-section="p2">
+<h2>Querying: DataFrame API vs Spark SQL</h2>
+<div class="cards cols-3 stagger tight mt-s"><div class="card"><div class="card-body"><div class="kicker">DataFrame</div><pre class="code">+---+-------+---+---------+
+| id|   name|age|     city|
++---+-------+---+---------+
+|  1|tristan| 34| enschede|
+|  2|   ruud| 35| enschede|
+|  3|    jan| 65|  hengelo|
+|  4|gerralt| 27|nijverdal|
+|  5|    leo| 60|oldenzaal|
+|  6|   theo| 62|    vasse|
+|  7| willem| 59| enschede|
+|  8|anthony| 51|   gronau|
+|  9|  evert| 32| enschede|
++---+-------+---+---------+</pre></div></div><div class="card"><div class="card-body"><div class="kicker">Filter</div><div class="row stagger "><pre class="code"><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">col</span>
+<span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">col</span><span class="p">(</span><span class="s1">'city'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'enschede'</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
+<div class="row stagger mt-s"><pre class="code">+---+-------+---+--------+
+| id|   name|age|    city|
++---+-------+---+--------+
+|  1|tristan| 34|enschede|
+|  2|   ruud| 35|enschede|
+|  7| willem| 59|enschede|
+|  9|  evert| 32|enschede|
++---+-------+---+--------+</pre></div></div></div><div class="card"><div class="card-body"><div class="kicker">Spark SQL</div><div class="row stagger "><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s1">'lecturers'</span><span class="p">)</span>
+<span class="n">detailDf</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"""SELECT name, age</span>
+<span class="s2">  FROM lecturers"""</span><span class="p">)</span>
+<span class="n">detailDf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
+<div class="row stagger mt-s"><pre class="code">+-------+---+
+|   name|age|
++-------+---+
+|tristan| 34|
+|   ruud| 35|
+|    jan| 65|
+|gerralt| 27|
+|    leo| 60|
+|   theo| 62|
+| willem| 59|
+|anthony| 51|
+|  evert| 32|
++-------+---+</pre></div></div></div></div>
+</section>
+<!-- ===== 23 ===== -->
 <section class="slide" data-section="p2" data-notes="[Draft] `where()` and `filter()` are aliases in PySpark.">
 <h2>Filtering &amp; chaining operations</h2>
 <div class="row stagger "><div class="col "><p class="kicker">Filter by city</p>
@@ -1035,7 +1111,7 @@ Task: a unit of work sent to one executor.">
 </tbody>
 </table></div></div>
 </section>
-<!-- ===== 23 ===== -->
+<!-- ===== 24 ===== -->
 <section class="slide" data-section="p2" data-notes="[Draft] Remind students that `groupby` triggers a shuffle across the cluster so rows with the same key land on the same executor.">
 <h2>Aggregations</h2>
 <div class="row stagger middle"><div class="col f3 "><pre class="code"><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">avg</span>
@@ -1084,7 +1160,7 @@ Task: a unit of work sent to one executor.">
 </tbody>
 </table></div></div>
 </section>
-<!-- ===== 24 ===== -->
+<!-- ===== 25 ===== -->
 <section class="slide" data-section="p2" data-notes="[Draft] Notice that a join on `city` produces one row per matching pair — both `city` columns are kept unless you join by column name string (`on=&quot;city&quot;`).">
 <h2>Joining DataFrames</h2>
 <pre class="code"><span class="n">lecturersDF</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shopsDF</span><span class="p">,</span> <span class="n">lecturersDF</span><span class="o">.</span><span class="n">city</span> <span class="o">==</span> <span class="n">shopsDF</span><span class="o">.</span><span class="n">city</span><span class="p">)</span><span class="o">.</span><span class="n">orderBy</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span></pre>
@@ -1184,12 +1260,12 @@ Task: a unit of work sent to one executor.">
 </tbody>
 </table></div></div>
 </section>
-<!-- ===== 25 ===== -->
+<!-- ===== 26 ===== -->
 <section class="slide green" data-section="p3" data-notes="[Draft] Part 3: extending the exact same DataFrame API to live, never-ending streams.">
 <div class="cover "><div class="cover-text stagger"><div class="kicker">Part 3</div><h1>Structured Streaming</h1>
 <p class="lead">Processing unbounded data continuously</p><div data-brand-logo class="logo-inline"></div></div></div>
 </section>
-<!-- ===== 26 ===== -->
+<!-- ===== 27 ===== -->
 <section class="slide" data-section="p3" data-notes="(Original notes) Most data is unbounded data. The main reason we mostly use static data is legacy reasons.">
 <h2>Problem: data is not static</h2>
 <div class="cards cols-2 stagger big mt-l"><div class="card"><div class="card-body"><div class="kicker">Classic batch scenario</div><h3>Bounded data</h3>
@@ -1198,7 +1274,7 @@ Task: a unit of work sent to one executor.">
 <p>Size is <strong>unlimited</strong> and arrives continuously — we want to analyse it continuously too.</p>
 <p><em>Examples:</em> Instagram posts, fraud detection, trading, server logs</p></div></div></div>
 </section>
-<!-- ===== 27 ===== -->
+<!-- ===== 28 ===== -->
 <section class="slide" data-section="p3" data-notes="(Original notes) Fast recovery from failures and stragglers. Better load balancing and resource usage. Combines streaming data with static datasets and interactive queries. Native integration with advanced processing libraries (SQL, machine learning, graph processing).">
 <h2>Spark Streaming ecosystem</h2>
 <svg viewBox="0 0 1180 420" xmlns="http://www.w3.org/2000/svg" class="diagram mt-m">
@@ -1235,7 +1311,7 @@ Task: a unit of work sent to one executor.">
   <text x="1033" y="246" font-size="16" font-weight="600" text-anchor="middle" style="fill:var(--ink-2)">Elastic · Cassandra · Console</text>
 </svg>
 </section>
-<!-- ===== 28 ===== -->
+<!-- ===== 29 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] This is the central idea of Structured Streaming: treat incoming events as rows constantly appended to an input table that never ends.">
 <h2>Data stream as an unbounded table</h2>
 <svg viewBox="0 0 1120 380" xmlns="http://www.w3.org/2000/svg" class="diagram mt-m">
@@ -1281,7 +1357,7 @@ Task: a unit of work sent to one executor.">
   <text x="941" y="236" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink)">new rows appended</text>
 </svg>
 </section>
-<!-- ===== 29 ===== -->
+<!-- ===== 30 ===== -->
 <section class="slide" data-section="p3" data-notes="(Original notes) https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html
 [Draft] You write a batch-like query once; Spark&#x27;s SQL planner turns it into incremental execution on every trigger.">
 <h2>Structured Streaming processing model</h2>
@@ -1347,7 +1423,7 @@ Task: a unit of work sent to one executor.">
   <text x="910" y="416" font-size="18" font-weight="800" text-anchor="middle" style="fill:var(--teal-d)">Incremental execution on streaming data</text>
 </svg>
 </section>
-<!-- ===== 30 ===== -->
+<!-- ===== 31 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] Choosing the right output mode depends on whether your query updates past rows and whether your sink can handle updates.">
 <h2>Output modes</h2>
 <p class="lead">Structured Streaming supports three output modes:</p>
@@ -1356,7 +1432,7 @@ Task: a unit of work sent to one executor.">
 <p>The <strong>whole updated result table</strong> is written to storage on every trigger.</p></div></div><div class="card"><div class="card-body"><div class="kicker">Update</div><h3>Changed rows only</h3>
 <p>Only rows <strong>updated</strong> since the last trigger are written. Needs a sink that supports in-place updates (e.g. MySQL).</p></div></div></div>
 </section>
-<!-- ===== 31 ===== -->
+<!-- ===== 32 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] Another example from the deck: running average signal strength per phone — `avgSignalDF = eventsDF.groupBy(&quot;deviceID&quot;).avg(&quot;signal&quot;)`. Notice how identical this looks to batch PySpark!">
 <h2>Example: counting phone events</h2>
 <p class="lead">How many actions of each type happened per hour?</p>
@@ -1369,7 +1445,7 @@ Task: a unit of work sent to one executor.">
     <span class="o">.</span><span class="n">writeStream</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"jdbc"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="s2">"jdbc:mysql://..."</span><span class="p">))</span></pre>
 </section>
-<!-- ===== 32 ===== -->
+<!-- ===== 33 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] A record generated at 12:04 arrives at 12:11 — after the 12:10 trigger already ran. Spark updates the older 12:00–12:10 window with the late event.">
 <h2>Data does not always arrive in order</h2>
 <svg viewBox="0 0 1160 390" xmlns="http://www.w3.org/2000/svg" class="diagram mt-m">
@@ -1417,7 +1493,7 @@ Task: a unit of work sent to one executor.">
   <text x="970" y="358" font-size="17" font-weight="800" text-anchor="middle" style="fill:var(--coral)">Old window updated with late data</text>
 </svg>
 </section>
-<!-- ===== 33 ===== -->
+<!-- ===== 34 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] Each event maps to **exactly one** 5-minute window based on its *event time* (not when it arrived).">
 <h2>Non-overlapping: tumbling windows</h2>
 <pre class="code"><span class="n">eventsDF</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="n">window</span><span class="p">(</span><span class="s2">"eventTime"</span><span class="p">,</span> <span class="s2">"5 minutes"</span><span class="p">))</span><span class="o">.</span><span class="n">count</span><span class="p">()</span></pre>
@@ -1473,7 +1549,7 @@ Task: a unit of work sent to one executor.">
   <line x1="914" y1="202" x2="894" y2="246" stroke-width="3" marker-end="url(#w4-tw-t)" style="stroke:var(--teal-d)"/>
 </svg>
 </section>
-<!-- ===== 34 ===== -->
+<!-- ===== 35 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] Window length is 10 minutes, sliding interval is 5 minutes — each event can contribute to two overlapping windows.">
 <h2>Overlapping: sliding windows</h2>
 <pre class="code"><span class="n">eventsDF</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="n">window</span><span class="p">(</span><span class="s2">"eventTime"</span><span class="p">,</span> <span class="s2">"10 minutes"</span><span class="p">,</span> <span class="s2">"5 minutes"</span><span class="p">))</span><span class="o">.</span><span class="n">count</span><span class="p">()</span></pre>
@@ -1523,7 +1599,7 @@ Task: a unit of work sent to one executor.">
   </g>
 </svg>
 </section>
-<!-- ===== 35 ===== -->
+<!-- ===== 36 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] Once event time advances more than 10 minutes past a window&#x27;s end, Spark may drop that window&#x27;s state from memory.">
 <h2>Watermarking</h2>
 <p class="lead">Late data can update older windows — <strong>we can't keep every window in memory forever!</strong></p>
@@ -1535,7 +1611,7 @@ Task: a unit of work sent to one executor.">
         <span class="n">window</span><span class="p">(</span><span class="s2">"eventTime"</span><span class="p">,</span> <span class="s2">"10 minutes"</span><span class="p">,</span> <span class="s2">"5 minutes"</span><span class="p">))</span>
     <span class="o">.</span><span class="n">count</span><span class="p">())</span></pre>
 </section>
-<!-- ===== 36 ===== -->
+<!-- ===== 37 ===== -->
 <section class="slide" data-section="p3" data-notes="(Original notes) Need to take into account late data as well: buffers for both streams and watermarking.
 [Draft] Spark buffers both streams in state so a click arriving minutes after its impression can still match.">
 <h2>Stream-stream joins</h2>
@@ -1567,7 +1643,7 @@ Task: a unit of work sent to one executor.">
 <span class="n">clicks</span>      <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">readStream</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>   <span class="c1"># [adId, clickTime, ...]</span>
 <span class="n">joined</span>      <span class="o">=</span> <span class="n">impressions</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">clicks</span><span class="p">,</span> <span class="s2">"adId"</span><span class="p">)</span></pre>
 </section>
-<!-- ===== 37 ===== -->
+<!-- ===== 38 ===== -->
 <section class="slide tint" data-section="p3" data-notes="[Draft] One minute in pairs, then reveal one answer per click.
 1: Transformations are lazy; Spark only executes them when an action like `show()`, `count()` or `collect()` is called.
 2: Existing rows can still change when late data arrives — Append only emits final, unchanging rows.
@@ -1576,26 +1652,26 @@ Task: a unit of work sent to one executor.">
 <h2>Test yourself</h2>
 <div class="cards cols-3 stagger quiz"><div class="card"><div class="num">1</div><div class="card-body"><p>You chain <code>.select()</code>, <code>.filter()</code> and <code>.orderBy()</code> in PySpark, and <strong>nothing runs</strong> yet. Why?</p><div class="q-ans frag" data-f="1">→ Lazy evaluation</div></div></div><div class="card"><div class="num">2</div><div class="card-body"><p>You aggregate counts over time windows in a stream. Why can't you use <strong>Append</strong> mode without a watermark?</p><div class="q-ans frag" data-f="2">→ Update (or Complete)</div></div></div><div class="card"><div class="num">3</div><div class="card-body"><p>What problem does <code>.withWatermark("eventTime", "10 minutes")</code> solve?</p><div class="q-ans frag" data-f="3">→ Bounds state in memory</div></div></div></div>
 </section>
-<!-- ===== 38 ===== -->
+<!-- ===== 39 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] Go back to the learning goals on slide 2 and check if everyone feels confident with them.">
 <h2>Key takeaways</h2>
 <div class="steps stagger cols-2 "><div class="step"><span class="num">1</span><p><strong>Batch</strong> processes stored datasets at once; <strong>streaming</strong> processes events continuously</p></div><div class="step"><span class="num">2</span><p><strong>HDFS</strong> splits files into replicated blocks; <strong>Spark</strong> adds fast <strong>in-memory</strong> execution</p></div><div class="step"><span class="num">3</span><p>Spark runs a <strong>Driver</strong> (<code>SparkContext</code>) talking via a <strong>Cluster Manager</strong> to <strong>Executors</strong></p></div><div class="step"><span class="num">4</span><p><strong>Spark SQL</strong> &amp; <strong>DataFrames</strong> use <strong>Catalyst</strong> + <strong>Tungsten</strong> and evaluate <strong>lazily</strong></p></div><div class="step"><span class="num">5</span><p><strong>Structured Streaming</strong> treats a stream as an <strong>unbounded table</strong> with incremental triggers</p></div><div class="step"><span class="num">6</span><p>Use <strong>windows</strong>, <strong>output modes</strong> and <strong>watermarks</strong> to handle time and late data</p></div></div>
 </section>
-<!-- ===== 39 ===== -->
+<!-- ===== 40 ===== -->
 <section class="slide" data-section="p3" data-notes="[Draft] Both links come from the original Week 4 speaker notes and final slide.">
 <h2>Further reading</h2>
 <div class="cards cols-2 stagger mt-l"><div class="card"><div class="card-body"><div class="kicker">Docs</div><h3><a href="https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html">Structured Streaming Programming Guide</a></h3>
 <p class="small">Unbounded tables, output modes, windows and watermarking</p></div></div><div class="card"><div class="card-body"><div class="kicker">Docs</div><h3><a href="https://spark.apache.org/docs/latest/streaming/index.html">Spark Streaming documentation</a></h3>
 <p class="small">Official Apache Spark streaming overview</p></div></div></div>
 </section>
-<!-- ===== 40 ===== -->
+<!-- ===== 41 ===== -->
 <section class="slide" data-section="as" data-notes="[Draft] Add deadline and sign-off details here once known.">
 <h2>Today's assignment</h2>
 <div class="cards cols-1 stagger big mt-l"><div class="card outline tool"><img src="assets/logo-spark.png" alt=""><div class="card-body"><div class="kicker">Homework · Spark</div><h3>Apache Spark</h3>
 <p>Distributed data processing with PySpark</p></div></div></div>
 <p class="lead mt-l">Full instructions on <strong>Brightspace</strong>.</p>
 </section>
-<!-- ===== 41 ===== -->
+<!-- ===== 42 ===== -->
 <section class="slide green" data-section="as" data-notes="[Draft] Questions. Next week: tracking experiments and registering models with MLflow.">
 <div class="cover "><div class="cover-text stagger"><h1 class="huge">Questions?</h1>
 <div class="next-week"><p class="kicker">Next week</p>

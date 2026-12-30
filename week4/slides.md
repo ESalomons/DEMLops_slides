@@ -373,7 +373,8 @@ Notes:
 ::: row mt-s
   ```python
   people = [(1, 'tristan', 34, 'enschede'),
-            (2, 'ruud', 35, 'enschede')]
+            (2, 'ruud', 35, 'enschede'),
+            (3, 'jan', 65, 'hengelo')]
   df = spark.createDataFrame(people)
 
   df.show()
@@ -501,42 +502,154 @@ root
 
 :::
 
-
 Notes:
 In production pipelines, prefer explicit schemas (`StructType`) so type mismatches fail loudly.
 
 ---
 ---
+
 ## Querying: DataFrame API vs Spark SQL
 
-::: row
-::: col
-DataFrame API {.kicker}
+::: cards 3 tight mt-s
+- kicker: DataFrame
+```text
++---+-------+---+---------+
+| id|   name|age|     city|
++---+-------+---+---------+
+|  1|tristan| 34| enschede|
+|  2|   ruud| 35| enschede|
+|  3|    jan| 65|  hengelo|
+|  4|gerralt| 27|nijverdal|
+|  5|    leo| 60|oldenzaal|
+|  6|   theo| 62|    vasse|
+|  7| willem| 59| enschede|
+|  8|anthony| 51|   gronau|
+|  9|  evert| 32| enschede|
++---+-------+---+---------+
+```
 
+- kicker: Spark Dataframe API
+::: row
 ```python
-detailDf = df.select(['name', 'city'])
+detailDf = df.select(
+  ['name','city'])
 detailDf.show()
 ```
 :::
-::: col
-Spark SQL {.kicker}
-
+::: row mt-s
+```text
++-------+---------+
+|   name|     city|
++-------+---------+
+|tristan| enschede|
+|   ruud| enschede|
+|    jan|  hengelo|
+|gerralt|nijverdal|
+|    leo|oldenzaal|
+|   theo|    vasse|
+| willem| enschede|
+|anthony|   gronau|
+|  evert| enschede|
++-------+---------+
+```
+:::
+- kicker: Spark SQL
+::: row
 ```python
 df.createOrReplaceTempView('lecturers')
-detailDf = spark.sql("""
-    SELECT name, age
-    FROM lecturers
-""")
+detailDf = spark.sql("""SELECT name, age
+    FROM lecturers""")
 detailDf.show()
 ```
 :::
+::: row mt-s
+```text
++-------+---+
+|   name|age|
++-------+---+
+|tristan| 34|
+|   ruud| 35|
+|    jan| 65|
+|gerralt| 27|
+|    leo| 60|
+|   theo| 62|
+| willem| 59|
+|anthony| 51|
+|  evert| 32|
++-------+---+
+```
 :::
+:::
+---
+---
 
-Both compile to the **same optimised plan** via Catalyst. {.lead .mt-m}
+## Querying: DataFrame API vs Spark SQL
 
-Notes:
-(Original notes) Once you have a DataFrame, register it as a temporary view (`peopleDF.createOrReplaceTempView("people")`) and query it with SQL (`spark.sql("SELECT * FROM people WHERE age > 60")`).
+::: cards 3 tight mt-s
+- kicker: DataFrame
+```text
++---+-------+---+---------+
+| id|   name|age|     city|
++---+-------+---+---------+
+|  1|tristan| 34| enschede|
+|  2|   ruud| 35| enschede|
+|  3|    jan| 65|  hengelo|
+|  4|gerralt| 27|nijverdal|
+|  5|    leo| 60|oldenzaal|
+|  6|   theo| 62|    vasse|
+|  7| willem| 59| enschede|
+|  8|anthony| 51|   gronau|
+|  9|  evert| 32| enschede|
++---+-------+---+---------+
+```
 
+- kicker: Filter
+::: row
+```python
+from pyspark.sql.functions import col
+df.filter(col('city') == 'enschede').show()
+```
+:::
+::: row mt-s
+```text
++---+-------+---+--------+
+| id|   name|age|    city|
++---+-------+---+--------+
+|  1|tristan| 34|enschede|
+|  2|   ruud| 35|enschede|
+|  7| willem| 59|enschede|
+|  9|  evert| 32|enschede|
++---+-------+---+--------+
+
+```
+:::
+- kicker: Spark SQL
+::: row
+```python
+df.createOrReplaceTempView('lecturers')
+detailDf = spark.sql("""SELECT name, age
+    FROM lecturers""")
+detailDf.show()
+```
+:::
+::: row mt-s
+```text
++-------+---+
+|   name|age|
++-------+---+
+|tristan| 34|
+|   ruud| 35|
+|    jan| 65|
+|gerralt| 27|
+|    leo| 60|
+|   theo| 62|
+| willem| 59|
+|anthony| 51|
+|  evert| 32|
++-------+---+
+```
+:::
+:::
 ---
 ---
 ## Filtering & chaining operations
