@@ -150,6 +150,7 @@ svg text{font-family:var(--sans)}
 .code .str,.code .s,.code .s1,.code .s2,.code .sa,.code .sd{color:#217341}
 .code .cm,.code .c,.code .c1{color:#6B7D82;font-style:italic}
 .code .num{all:unset;color:#B5620A}.code .mi,.code .mf,.code .m{color:#B5620A}
+.small .code{font-size:16px}
 
 /* lit state (fragments can light up targets with data-hl) */
 .lit-target{transition:all .3s}
@@ -851,14 +852,14 @@ Task: a unit of work sent to one executor.">
 <span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span><span class="n">people</span><span class="p">)</span>
 
 <span class="n">df</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">+---+-------+---+--------+
+<div class="row stagger frag mt-s"><pre class="code">+---+-------+---+--------+
 | _1|     _2| _3|      _4|
 +---+-------+---+--------+
 |  1|tristan| 34|enschede|
 |  2|   ruud| 35|enschede|
 |  3|    jan| 65| hengelo|
 +---+-------+---+--------+</pre></div></div></div><div class="card"><div class="card-body"><div class="kicker">inferred schema:</div><div class="row stagger mt-s"><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">printSchema</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">root
+<div class="row stagger frag mt-s"><pre class="code">root
  |-- _1: long (nullable = true)
  |-- _2: string (nullable = true)
  |-- _3: long (nullable = true)
@@ -873,14 +874,14 @@ Task: a unit of work sent to one executor.">
 <span class="n">Row</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'jan'</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="mi">65</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s1">'hengelo'</span><span class="p">)])</span>
 
 <span class="n">df</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">+---+-------+---+--------+
+<div class="row stagger frag mt-s"><pre class="code">+---+-------+---+--------+
 | id|   name|age|    city|
 +---+-------+---+--------+
 |  1|tristan| 34|enschede|
 |  2|   ruud| 35|enschede|
 |  3|    jan| 65| hengelo|
 +---+-------+---+--------+</pre></div></div></div><div class="card"><div class="card-body"><div class="kicker">inferred schema:</div><div class="row stagger mt-s"><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">printSchema</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">root
+<div class="row stagger frag mt-s"><pre class="code">root
  |-- id: long (nullable = true)
  |-- name: string (nullable = true)
  |-- age: long (nullable = true)
@@ -898,14 +899,14 @@ Task: a unit of work sent to one executor.">
   <span class="n">StructField</span><span class="p">(</span><span class="s1">'city'</span><span class="p">,</span><span class="n">StringType</span><span class="p">(),</span><span class="kc">True</span><span class="p">)])</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">people_schema</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">+---+-------+---+--------+
+<div class="row stagger frag mt-s"><pre class="code">+---+-------+---+--------+
 | id|   name|age|    city|
 +---+-------+---+--------+
 |  1|tristan| 34|enschede|
 |  2|   ruud| 35|enschede|
 |  3|    jan| 65| hengelo|
 +---+-------+---+--------+</pre></div></div></div><div class="card"><div class="card-body"><div class="kicker">schema:</div><div class="row stagger mt-s"><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">printSchema</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">root
+<div class="row stagger frag mt-s"><pre class="code">root
  |-- id: integer (nullable = false)
  |-- name: string (nullable = false)
  |-- age: integer (nullable = true)
@@ -929,7 +930,7 @@ Task: a unit of work sent to one executor.">
 +---+-------+---+---------+</pre></div></div><div class="card"><div class="card-body"><div class="kicker">Spark Dataframe API</div><div class="row stagger "><pre class="code"><span class="n">detailDf</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
 <span class="p">[</span><span class="s1">'name'</span><span class="p">,</span><span class="s1">'city'</span><span class="p">])</span>
 <span class="n">detailDf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">+-------+---------+
+<div class="row stagger frag mt-s"><pre class="code">+-------+---------+
 |   name|     city|
 +-------+---------+
 |tristan| enschede|
@@ -941,7 +942,7 @@ Task: a unit of work sent to one executor.">
 | willem| enschede|
 |anthony|   gronau|
 |  evert| enschede|
-+-------+---------+</pre></div></div></div><div class="card"><div class="card-body"><div class="kicker">Spark SQL</div><div class="row stagger "><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s1">'lecturers'</span><span class="p">)</span>
++-------+---------+</pre></div></div></div><div class="card frag"><div class="card-body"><div class="kicker">Spark SQL</div><div class="row stagger "><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s1">'lecturers'</span><span class="p">)</span>
 <span class="n">detailDf</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"""SELECT name, age</span>
 <span class="s2">  FROM lecturers"""</span><span class="p">)</span>
 <span class="n">detailDf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
@@ -974,20 +975,24 @@ Task: a unit of work sent to one executor.">
 |  7| willem| 59| enschede|
 |  8|anthony| 51|   gronau|
 |  9|  evert| 32| enschede|
-+---+-------+---+---------+</pre></div></div><div class="card"><div class="card-body"><div class="kicker">Filter</div><div class="row stagger "><pre class="code"><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">col</span>
-<span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">col</span><span class="p">(</span><span class="s1">'city'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'enschede'</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">+---+-------+---+--------+
++---+-------+---+---------+</pre></div></div><div class="card"><div class="card-body"><div class="kicker">Filter</div><pre class="code"><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.functions</span><span class="w"> </span>
+<span class="w">  </span><span class="kn">import</span> <span class="n">col</span>
+<span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+  <span class="n">col</span><span class="p">(</span><span class="s1">'city'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'enschede'</span><span class="p">)</span>
+ <span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre>
+<div class="frag mt-s"><pre class="code">+---+-------+---+--------+
 | id|   name|age|    city|
 +---+-------+---+--------+
 |  1|tristan| 34|enschede|
 |  2|   ruud| 35|enschede|
 |  7| willem| 59|enschede|
 |  9|  evert| 32|enschede|
-+---+-------+---+--------+</pre></div></div></div><div class="card"><div class="card-body"><div class="kicker">Spark SQL</div><div class="row stagger "><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s1">'lecturers'</span><span class="p">)</span>
-<span class="n">detailDf</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="s2">"""SELECT name, age</span>
-<span class="s2">  FROM lecturers"""</span><span class="p">)</span>
-<span class="n">detailDf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre></div>
-<div class="row stagger mt-s"><pre class="code">+-------+---+
++---+-------+---+--------+</pre></div></div></div><div class="card frag"><div class="card-body"><div class="kicker">Spark SQL</div><pre class="code"><span class="n">df</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s1">'lecturers'</span><span class="p">)</span>
+<span class="n">detailDf</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span>
+<span class="w">  </span><span class="sd">"""SELECT name, age</span>
+<span class="sd">    FROM lecturers"""</span><span class="p">)</span>
+<span class="n">detailDf</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre>
+<pre class="code">+-------+---+
 |   name|age|
 +-------+---+
 |tristan| 34|
@@ -999,51 +1004,26 @@ Task: a unit of work sent to one executor.">
 | willem| 59|
 |anthony| 51|
 |  evert| 32|
-+-------+---+</pre></div></div></div></div>
++-------+---+</pre></div></div></div>
 </section>
 <!-- ===== 23 ===== -->
 <section class="slide" data-section="p2" data-notes="[Draft] `where()` and `filter()` are aliases in PySpark.">
 <h2>Filtering &amp; chaining operations</h2>
 <div class="row stagger "><div class="col "><p class="kicker">Filter by city</p>
-<pre class="code"><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">col</span>
+<pre class="code"><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.functions</span><span class="w"> </span>
+<span class="w">    </span><span class="kn">import</span> <span class="n">col</span>
 
-<span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">col</span><span class="p">(</span><span class="s1">'city'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'enschede'</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre>
-<table>
-<thead>
-<tr>
-<th>id</th>
-<th>name</th>
-<th>age</th>
-<th>city</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>tristan</td>
-<td>34</td>
-<td>enschede</td>
-</tr>
-<tr>
-<td>2</td>
-<td>ruud</td>
-<td>35</td>
-<td>enschede</td>
-</tr>
-<tr>
-<td>7</td>
-<td>willem</td>
-<td>59</td>
-<td>enschede</td>
-</tr>
-<tr>
-<td>9</td>
-<td>evert</td>
-<td>32</td>
-<td>enschede</td>
-</tr>
-</tbody>
-</table></div>
+<span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+  <span class="n">col</span><span class="p">(</span><span class="s1">'city'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'enschede'</span><span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></pre>
+<div class="frag mt-s"><pre class="code">+---+-------+---+--------+
+| id|   name|age|    city|
++---+-------+---+--------+
+|  1|tristan| 34|enschede|
+|  2|   ruud| 35|enschede|
+|  7| willem| 59|enschede|
+|  9|  evert| 32|enschede|
++---+-------+---+--------+</pre></div></div>
 <div class="col "><p class="kicker">Chain transformations</p>
 <pre class="code"><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s1">'name'</span><span class="p">,</span> <span class="s1">'age'</span><span class="p">)</span>
    <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">col</span><span class="p">(</span><span class="s1">'age'</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">40</span><span class="p">)</span>

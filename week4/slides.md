@@ -380,7 +380,8 @@ Notes:
   df.show()
   ```
 :::
-::: row mt-s
+::: row frag mt-s 
+
 ```text
 +---+-------+---+--------+
 | _1|     _2| _3|      _4|
@@ -393,12 +394,13 @@ Notes:
 :::
 
 - kicker: inferred schema:
+
 ::: row mt-s
   ```python
 df.printSchema()
   ```
 :::
-::: row mt-s
+::: row  frag mt-s
 ```text
 root
  |-- _1: long (nullable = true)
@@ -425,7 +427,7 @@ Row(id=3, name='jan', age=65, city='hengelo')])
 df.show()
   ```
 :::
-::: row mt-s
+::: row frag mt-s
 ```text
 +---+-------+---+--------+
 | id|   name|age|    city|
@@ -443,7 +445,7 @@ df.show()
 df.printSchema()
   ```
 :::
-::: row mt-s
+::: row frag mt-s
 ```text
 root
  |-- id: long (nullable = true)
@@ -454,12 +456,15 @@ root
 :::
 
 :::
+
 ---
 ---
+
 ## Creating a Spark DataFrame
 ::: cards 2 tight mt-s
 - kicker: 3  With explicit schema
 ::: row mt-s
+
   ```python
 people = [(1, 'tristan',34,'enschede'), (2,'ruud',35, 'enschede'), 
    (3, 'jan', 65, 'hengelo')]
@@ -472,7 +477,7 @@ df = spark.createDataFrame(people, people_schema)
 df.show()
   ```
 :::
-::: row mt-s
+::: row frag mt-s
 ```text
 +---+-------+---+--------+
 | id|   name|age|    city|
@@ -490,7 +495,7 @@ df.show()
 df.printSchema()
   ```
 :::
-::: row mt-s
+::: row frag mt-s
 ```text
 root
  |-- id: integer (nullable = false)
@@ -512,6 +517,7 @@ In production pipelines, prefer explicit schemas (`StructType`) so type mismatch
 
 ::: cards 3 tight mt-s
 - kicker: DataFrame
+::: box small
 ```text
 +---+-------+---+---------+
 | id|   name|age|     city|
@@ -527,8 +533,9 @@ In production pipelines, prefer explicit schemas (`StructType`) so type mismatch
 |  9|  evert| 32| enschede|
 +---+-------+---+---------+
 ```
+:::
 
-- kicker: Spark Dataframe API
+- kicker: Spark Dataframe API 
 ::: row
 ```python
 detailDf = df.select(
@@ -536,7 +543,7 @@ detailDf = df.select(
 detailDf.show()
 ```
 :::
-::: row mt-s
+::: row frag mt-s
 ```text
 +-------+---------+
 |   name|     city|
@@ -553,7 +560,9 @@ detailDf.show()
 +-------+---------+
 ```
 :::
-- kicker: Spark SQL
+
+- kicker: Spark SQL 
+frag: yes
 ::: row
 ```python
 df.createOrReplaceTempView('lecturers')
@@ -580,6 +589,7 @@ detailDf.show()
 ```
 :::
 :::
+
 ---
 ---
 
@@ -587,6 +597,7 @@ detailDf.show()
 
 ::: cards 3 tight mt-s
 - kicker: DataFrame
+::: box small
 ```text
 +---+-------+---+---------+
 | id|   name|age|     city|
@@ -602,15 +613,19 @@ detailDf.show()
 |  9|  evert| 32| enschede|
 +---+-------+---+---------+
 ```
+:::
 
 - kicker: Filter
-::: row
+
 ```python
-from pyspark.sql.functions import col
-df.filter(col('city') == 'enschede').show()
+from pyspark.sql.functions 
+    import col
+(df.filter(
+  col('city') == 'enschede')
+ ).show()
 ```
-:::
-::: row mt-s
+
+::: box frag mt-s
 ```text
 +---+-------+---+--------+
 | id|   name|age|    city|
@@ -624,15 +639,17 @@ df.filter(col('city') == 'enschede').show()
 ```
 :::
 - kicker: Spark SQL
-::: row
+frag: yes
 ```python
 df.createOrReplaceTempView('lecturers')
-detailDf = spark.sql("""SELECT name, age
-    FROM lecturers""")
+detailDf = spark.sql(
+    """SELECT name, age
+      FROM lecturers""")
 detailDf.show()
 ```
-:::
-::: row mt-s
+
+::: box mt-s
+
 ```text
 +-------+---+
 |   name|age|
@@ -649,30 +666,59 @@ detailDf.show()
 +-------+---+
 ```
 :::
+
 :::
+
 ---
 ---
 ## Filtering & chaining operations
+::: cards 3 tight mt-s
+- kicker: DataFrame
 
-::: row
-::: col
-Filter by city {.kicker}
-
-```python
-from pyspark.sql.functions import col
-
-df.filter(col('city') == 'enschede').show()
+::: box small
+```text
++---+-------+---+---------+
+| id|   name|age|     city|
++---+-------+---+---------+
+|  1|tristan| 34| enschede|
+|  2|   ruud| 35| enschede|
+|  3|    jan| 65|  hengelo|
+|  4|gerralt| 27|nijverdal|
+|  5|    leo| 60|oldenzaal|
+|  6|   theo| 62|    vasse|
+|  7| willem| 59| enschede|
+|  8|anthony| 51|   gronau|
+|  9|  evert| 32| enschede|
++---+-------+---+---------+
 ```
-
-| id | name | age | city |
-|---|---|---|---|
-| 1 | tristan | 34 | enschede |
-| 2 | ruud | 35 | enschede |
-| 7 | willem | 59 | enschede |
-| 9 | evert | 32 | enschede |
 :::
-::: col
-Chain transformations {.kicker}
+
+- kicker: Filter by city 
+::: row
+```python
+from pyspark.sql.functions 
+    import col
+
+(df.filter(
+  col('city') == 'enschede')
+).show()
+```
+:::
+::: box frag mt-s
+```text
++---+-------+---+--------+
+| id|   name|age|    city|
++---+-------+---+--------+
+|  1|tristan| 34|enschede|
+|  2|   ruud| 35|enschede|
+|  7| willem| 59|enschede|
+|  9|  evert| 32|enschede|
++---+-------+---+--------+
+```
+:::
+
+- kicker: Chain transformations
+frag: yes
 
 ```python
 (df.select('name', 'age')
@@ -681,12 +727,17 @@ Chain transformations {.kicker}
 ).show()
 ```
 
-| name | age |
-|---|---|
-| gerralt | 27 |
-| evert | 32 |
-| tristan | 34 |
-| ruud | 35 |
+::: box mt-s
+```text
++-------+---+
+|   name|age|
++-------+---+
+|gerralt| 27|
+|  evert| 32|
+|tristan| 34|
+|   ruud| 35|
++-------+---+
+```
 :::
 :::
 
@@ -716,14 +767,21 @@ Other aggregation functions:
 ::: col 2 card flat
 Output {.kicker}
 
-| city | avg(age) |
-|---|---|
-| enschede | 40.0 |
-| hengelo | 65.0 |
-| nijverdal | 27.0 |
-| oldenzaal | 60.0 |
-| vasse | 62.0 |
-| gronau | 51.0 |
+```text
++-------+---------+
+|   name|     city|
++-------+---------+
+|tristan| enschede|
+|   ruud| enschede|
+|    jan|  hengelo|
+|gerralt|nijverdal|
+|    leo|oldenzaal|
+|   theo|    vasse|
+| willem| enschede|
+|anthony|   gronau|
+|  evert| enschede|
++-------+---------+
+```
 :::
 :::
 
@@ -735,37 +793,49 @@ Notes:
 ## Joining DataFrames
 
 ```python
-lecturersDF.join(shopsDF, lecturersDF.city == shopsDF.city).orderBy("name").show(5)
+shopsDF = shopsDF.withColumnRenamed('city','sCity')
+jdf = lecturersDF.join(shopsDF, lecturersDF.city == shopsDF.sCity).orderBy("name")
+jdf.select(jdf.name, jdf.shopName, jdf.city).show()
 ```
 
 ::: row mt-m
 ::: col
 `lecturersDF` (sample) {.kicker}
 
-| id | name | age | city |
-|---|---|---|---|
-| 4 | gerralt | 27 | nijverdal |
-| 9 | evert | 32 | enschede |
+
+```text
++---+-------+---+---------+
+| id|   name|age|     city|
++---+-------+---+---------+
+|  4|gerralt| 27|nijverdal|
+|  9|  evert| 32| enschede|
+```
 :::
 ::: col
 `shopsDF` (sample) {.kicker}
-
-| id | city | shopName |
-|---|---|---|
-| 1 | enschede | Blokker |
-| 3 | enschede | hema |
-| 6 | enschede | primark |
+```text
++---+--------+--------+
+| id|   sCity|shopName|
++---+--------+--------+
+|  1|enschede| Blokker|
+|  3|enschede|    Hema|
+|  6|enschede| Primark|
++---+--------+--------+
+```
 :::
-::: col 2
+::: col frag
 Result (top 5) {.kicker}
-
-| name | age | city | shopName |
-|---|---|---|---|
-| evert | 32 | enschede | primark |
-| evert | 32 | enschede | hema |
-| evert | 32 | enschede | Blokker |
-| gerralt | 27 | nijverdal | hema |
-| gerralt | 27 | nijverdal | Blokker |
+```text
++-----+--------+--------+
+| name|shopName|    city|
++-----+--------+--------+
+|evert| Primark|enschede|
+|evert|    Hema|enschede|
+|evert| Blokker|enschede|
+| ruud| Primark|enschede|
+| ruud|    Hema|enschede|
++-----+--------+--------+
+```
 :::
 :::
 
